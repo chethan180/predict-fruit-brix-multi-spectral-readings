@@ -1,0 +1,21 @@
+# course-provided raw data and brief are not redistributed
+Project_Datasets/
+Project Description.pdf
+
+# python / editor
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+
+# latex build files
+archive/report/*.aux
+archive/report/*.log
+archive/report/*.out
+archive/report/*.synctex.gz
+archive/report/*.fdb_latexmk
+archive/report/*.fls
+
+# run logs
+*/run_log.txt
+
