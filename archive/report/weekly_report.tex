@@ -1,0 +1,176 @@
+\documentclass{article}
+
+% "preprint" shows the author name and removes line numbers; the rest is the NeurIPS 2026 format
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{amsmath}
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}
+
+\title{Predicting Fruit Brix from Multispectral Readings:\\ Weekly Progress Report}
+
+\author{%
+  Chethan Rao Boinipalli \\
+  Roll Number: DA26C004 \\
+  Code: \url{https://github.com/chethan180/predict-fruit-brix-multi-spectral-readings}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  This week I built the full pipeline: the one-row-per-subsample table with reference matching, the
+  baselines, the spectral regressors and nested fruit-grouped validation. I found that the guava fruit
+  IDs are duplicated across the two devices, so the suggested grouping leaks. With leak-free grouping, no
+  spectra-only model beats the variety-mean baseline, and spectra plus variety give only a small gain
+  (RMSE guava 1.67$\to$1.65, mango 2.62$\to$2.49\,°Brix).
+\end{abstract}
+
+\section{Data and sample table}
+
+The device is an 18-channel reflectance sensor (410--940\,nm) pressed on one side of a fruit; the Brix
+is then measured with a refractometer. There are 442 subsample CSVs (about 30 readings each), 9 white and
+9 dark reference scans, guava (Red, White, Thai, Indian) and mango (Neelam, Totapuri). The idea is that
+sugar and water change the NIR absorbance of the flesh \citep{nicolai2007}. Brix depends mostly on the
+variety: Neelam 25.7, Totapuri 16.7, White guava 12.5 and Red guava 9.5\,°Brix on average.
+
+For each CSV I average the readings per channel, put the channels in wavelength order, match the latest
+earlier white and dark scan of the same device and channel, and compute
+$A^{(W)} = -\log_{10}(\bar I/\bar W)$ and $A^{(D,W)} = -\log_{10}\big((\bar I-\bar D)/(\bar W-\bar D)\big)$
+(NaN where not defined). Brix is constant in every file and there are no missing values or duplicate
+spectra. The problems I found:
+\begin{itemize}
+  \item \textbf{Duplicate IDs.} Guava fruit $N$ (device 1) and $N{+}100$ (device 2) are the same fruit:
+        same day, sample name and Brix on every side (55 pairs). So 213 IDs are 158 fruits. I added
+        \texttt{phys\_id} and all CV groups by it.
+  \item \textbf{Not fruit.} 8 files (6 of 11 Thai guava files) have $A^{(W)}\approx 0$ everywhere: they
+        are scans of the white tile. Only 2 real Thai fruits are left.
+  \item \textbf{Low gain.} 26 guava files from device 2 on 25 Sep are about 30 times darker than the rest.
+  \item \textbf{Old references.} All guava uses the 9 Sep white scan (median gap 16.5 days); for mango
+        the gap is at most 4 hours.
+  \item \textbf{Negative optical density.} 375 of 440 files have $A^{(W)}<0$ somewhere, almost all at
+        730--940\,nm: the fruit returns more NIR light than the white tile. $A^{(D,W)}$ is undefined in
+        187 files, mostly at 410\,nm, where the dark level is above the fruit signal.
+\end{itemize}
+I flag files instead of deleting them. 45 are excluded from modelling (no white reference, white tile,
+low gain, noisy or a zero channel), which leaves 397 subsamples from 154 fruits.
+
+\section{Method}
+
+Guava and mango are modelled separately. Baselines are the training mean of the fruit type and of the
+variety. Spectra-only models (scikit-learn, \citealp{sklearn}) are PLS \citep{wold2001} on raw,
+$A^{(W)}$ and $A^{(D,W)}$, PCR, ridge, RBF kernel ridge on SNV-normalised $A^{(W)}$ \citep{barnes1989}
+and a random forest. Models that use the variety are reported separately: ridge on $A^{(W)}$ plus one-hot
+variety, and \emph{variety-centred} models, where I remove the training variety mean from $X$ and $y$
+and model only what is left.
+
+I use 5 outer folds, stratified by variety and grouped by \texttt{phys\_id}, repeated 3 times.
+Imputation, scaling, PLS/PCA components and all hyper-parameters are chosen by an inner 5-fold grouped
+CV on the training part only. I did not want to pick a model on the outer scores and then report the
+same scores, so two \texttt{AUTO} models choose among the spectra-only (or with-variety) models using only
+the inner CV. Their outer score is a fair estimate of the whole pipeline.
+
+\section{Results}
+
+\begin{table}[h]
+  \caption{Held-out RMSE / MAE in °Brix and $R^2$ (mean of 3 repeats of 5-fold fruit-grouped CV).}
+  \label{tab:main}
+  \centering
+  \small
+  \begin{tabular}{llccc@{\hspace{1.2em}}ccc}
+    \toprule
+    & & \multicolumn{3}{c}{Guava (282 / 101 fruits)} & \multicolumn{3}{c}{Mango (115 / 53 fruits)} \\
+    \cmidrule(r){3-5} \cmidrule(r){6-8}
+    & Model & RMSE & MAE & $R^2$ & RMSE & MAE & $R^2$ \\
+    \midrule
+    Baseline & fruit-type mean & 2.22 & 1.85 & $-0.01$ & 5.14 & 4.59 & $-0.02$ \\
+             & variety mean    & 1.67 & 1.30 & 0.42 & 2.62 & 2.04 & 0.74 \\
+    \midrule
+    Spectra only & PLS raw        & 1.92 & 1.46 & 0.24 & 2.94 & 2.39 & 0.67 \\
+                 & PLS $A^{(W)}$  & 1.87 & 1.41 & 0.28 & 2.85 & 2.36 & 0.69 \\
+                 & PLS $A^{(D,W)}$& 1.97 & 1.55 & 0.20 & 3.14 & 2.56 & 0.62 \\
+                 & Ridge $A^{(W)}$& 1.83 & 1.39 & 0.31 & 2.85 & 2.35 & 0.69 \\
+                 & \texttt{AUTO} spectra-only & 1.93 & 1.51 & 0.23 & 2.96 & 2.43 & 0.66 \\
+    \midrule
+    With variety & Ridge $A^{(W)}$ + variety & 1.64 & 1.26 & 0.45 & 2.50 & 1.92 & 0.76 \\
+                 & PLS SNV, variety-centred  & 1.63 & 1.26 & 0.46 & 2.65 & 2.05 & 0.73 \\
+                 & \texttt{AUTO} with variety & 1.65 & 1.27 & 0.44 & 2.49 & 1.91 & 0.76 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Spectra alone do not beat the variety mean.} The pooled $R^2$ for mango looks good (0.69), but
+only because the spectrum can tell Neelam from Totapuri; the variety alone gives more (0.74). PCR,
+kernel ridge and the random forest were not better (guava 1.88 each; mango 2.86, 3.09, 3.86). $A^{(W)}$
+is slightly better than raw, and $A^{(D,W)}$ is the worst because it loses 410\,nm in many files.
+
+\textbf{Spectra plus variety give a small gain.} \texttt{AUTO} with variety picked ridge with one-hot
+variety in 8 of 15 guava and 12 of 15 mango folds, and the plain variety mean in 3 and 2 folds. Inside
+each variety the RMSE goes from the variety mean to the best model as: Red guava 1.28$\to$1.23, White
+guava 1.91$\to$1.86, Neelam 2.90$\to$2.81 and Totapuri 2.36$\to$2.18, and $R^2$ stays at most 0.05.
+Only Totapuri shows a visible gain. Thai guava (2 fruits) is too small to judge.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/actual_vs_pred.png}
+  \caption{Held-out predictions (first CV repeat). Inside each variety the predictions are almost flat,
+  so the models mostly predict the variety mean.}
+  \label{fig:avp}
+\end{figure}
+
+\section{Failure modes}
+
+\begin{itemize}
+  \item \textbf{Regression to the mean.} Inside a variety the slope of predicted on measured Brix is
+        about 0.0 (0.23 for Totapuri). The lowest quarter of fruits is over-predicted by 1.4 (guava) and
+        1.6\,°Brix (mango), and the highest quarter under-predicted by 1.5 and 2.0 (Figure~\ref{fig:avp}).
+  \item \textbf{Errors belong to the fruit.} The residuals of the two sides of a fruit correlate at
+        0.74, so the model misses why a whole fruit is sweeter.
+  \item \textbf{Leakage.} With the filename IDs, guava PLS $A^{(W)}$ looks better (1.83 instead of
+        1.87), and with no grouping better again (1.80).
+  \item \textbf{New day and other device.} Leaving one scan date out, spectra-only ridge loses to the
+        variety mean (guava 1.81 vs 1.72, mango 3.04 vs 2.66). Training on device 2 and testing on
+        device 1, guava PLS $A^{(W)}$ falls to $R^2=0.01$, while the variety-centred model keeps 0.38. The
+        white reference does not remove the device difference.
+  \item \textbf{Worst fruits.} White guava G0035 has Brix 5.5--6.0 against a variety mean of 12.5, and
+        mango M0002 reads 18.4 on one side and 27.9 on the other. These look like label problems.
+\end{itemize}
+
+\textbf{Plan for next week.} Confirm the duplicate IDs and the white-tile files with the course staff;
+try a per-device drift correction of the white reference and NIR-only models; test the Totapuri gain
+with a permutation test; try TabPFN; write the final report.
+
+\textbf{AI tool usage.} I used an AI coding assistant to help write the code and summarise results. I
+checked the important steps myself, for example that every duplicate guava pair is device 1 against
+device 2 with an ID offset of exactly 100.
+
+{
+\small
+\begin{thebibliography}{9}
+\bibitem[Barnes et~al.(1989)]{barnes1989}
+R.~J. Barnes, M.~S. Dhanoa, and S.~J. Lister. Standard normal variate transformation and de-trending of
+near-infrared diffuse reflectance spectra. \emph{Applied Spectroscopy}, 43(5):772--777, 1989.
+
+\bibitem[Nicola\"i et~al.(2007)]{nicolai2007}
+B.~M. Nicola\"i et~al. Nondestructive measurement of fruit and vegetable quality by means of NIR
+spectroscopy: a review. \emph{Postharvest Biology and Technology}, 46(2):99--118, 2007.
+
+\bibitem[Pedregosa et~al.(2011)]{sklearn}
+F.~Pedregosa et~al. Scikit-learn: machine learning in Python. \emph{JMLR}, 12:2825--2830, 2011.
+
+\bibitem[Wold et~al.(2001)]{wold2001}
+S.~Wold, M.~Sj\"ostr\"om, and L.~Eriksson. PLS-regression: a basic tool of chemometrics.
+\emph{Chemometrics and Intelligent Laboratory Systems}, 58(2):109--130, 2001.
+\end{thebibliography}
+}
+
+\end{document}

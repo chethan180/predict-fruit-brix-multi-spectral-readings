@@ -1,0 +1,99 @@
+fruit_type,scope,model,n,RMSE,RMSE_sd,MAE,R2
+Guava,Red guava,"PLS SNV, variety-centred",120,1.229,0.05,0.997,-0.025
+Guava,Red guava,"Ridge A(W), variety-centred",120,1.239,0.041,1.024,-0.042
+Guava,Red guava,Ridge A(W) + variety,120,1.244,0.037,1.014,-0.05
+Guava,Red guava,AUTO with variety,120,1.26,0.063,1.029,-0.078
+Guava,Red guava,variety mean,120,1.283,0.05,1.064,-0.117
+Guava,Red guava,Ridge A(W),120,1.534,0.041,1.203,-0.596
+Guava,Red guava,PLS A(W),120,1.546,0.035,1.209,-0.621
+Guava,Red guava,PCR A(W),120,1.562,0.033,1.233,-0.656
+Guava,Red guava,KRR SNV,120,1.624,0.037,1.29,-0.789
+Guava,Red guava,RF A(W),120,1.633,0.018,1.292,-0.809
+Guava,Red guava,PLS A(DW),120,1.695,0.051,1.343,-0.95
+Guava,Red guava,AUTO spectra-only,120,1.726,0.054,1.351,-1.022
+Guava,Red guava,PLS raw,120,1.752,0.064,1.342,-1.083
+Guava,Red guava,fruit-type mean,120,2.031,0.013,1.718,-1.797
+Guava,Thai guava,KRR SNV,5,1.298,0.286,1.123,-1.027
+Guava,Thai guava,PLS raw,5,1.405,0.202,1.169,-1.33
+Guava,Thai guava,AUTO spectra-only,5,1.51,0.362,1.311,-1.758
+Guava,Thai guava,PLS A(W),5,1.617,0.181,1.37,-2.07
+Guava,Thai guava,PCR A(W),5,1.617,0.234,1.378,-2.09
+Guava,Thai guava,Ridge A(W),5,1.624,0.148,1.362,-2.09
+Guava,Thai guava,PLS A(DW),5,1.791,0.085,1.555,-2.743
+Guava,Thai guava,Ridge A(W) + variety,5,1.831,0.061,1.816,-2.909
+Guava,Thai guava,variety mean,5,1.835,0.0,1.817,-2.922
+Guava,Thai guava,AUTO with variety,5,1.839,0.075,1.823,-2.944
+Guava,Thai guava,"Ridge A(W), variety-centred",5,1.898,0.047,1.874,-3.2
+Guava,Thai guava,RF A(W),5,1.94,0.148,1.692,-3.4
+Guava,Thai guava,"PLS SNV, variety-centred",5,1.99,0.205,1.933,-3.646
+Guava,Thai guava,fruit-type mean,5,3.303,0.012,3.16,-11.713
+Guava,White guava,"PLS SNV, variety-centred",157,1.861,0.013,1.437,-0.002
+Guava,White guava,"Ridge A(W), variety-centred",157,1.881,0.024,1.424,-0.024
+Guava,White guava,Ridge A(W) + variety,157,1.883,0.023,1.435,-0.026
+Guava,White guava,AUTO with variety,157,1.888,0.031,1.435,-0.032
+Guava,White guava,variety mean,157,1.909,0.016,1.461,-0.055
+Guava,White guava,Ridge A(W),157,2.039,0.04,1.536,-0.203
+Guava,White guava,PLS raw,157,2.045,0.058,1.561,-0.211
+Guava,White guava,RF A(W),157,2.049,0.037,1.607,-0.216
+Guava,White guava,KRR SNV,157,2.06,0.028,1.641,-0.228
+Guava,White guava,PLS A(W),157,2.085,0.057,1.56,-0.259
+Guava,White guava,AUTO spectra-only,157,2.088,0.021,1.632,-0.262
+Guava,White guava,PCR A(W),157,2.093,0.024,1.585,-0.268
+Guava,White guava,PLS A(DW),157,2.167,0.065,1.704,-0.36
+Guava,White guava,fruit-type mean,157,2.309,0.007,1.907,-0.543
+Guava,all,"PLS SNV, variety-centred",282,1.626,0.017,1.258,0.455
+Guava,all,"Ridge A(W), variety-centred",282,1.639,0.028,1.262,0.446
+Guava,all,Ridge A(W) + variety,282,1.641,0.027,1.262,0.445
+Guava,all,AUTO with variety,282,1.649,0.037,1.269,0.439
+Guava,all,variety mean,282,1.67,0.008,1.298,0.424
+Guava,all,Ridge A(W),282,1.834,0.033,1.391,0.306
+Guava,all,PLS A(W),282,1.867,0.039,1.408,0.281
+Guava,all,KRR SNV,282,1.875,0.024,1.483,0.275
+Guava,all,PCR A(W),282,1.878,0.027,1.432,0.273
+Guava,all,RF A(W),282,1.881,0.029,1.474,0.27
+Guava,all,PLS raw,282,1.916,0.008,1.461,0.242
+Guava,all,AUTO spectra-only,282,1.933,0.02,1.507,0.229
+Guava,all,PLS A(DW),282,1.973,0.054,1.548,0.196
+Guava,all,fruit-type mean,282,2.217,0.002,1.848,-0.014
+Mango,Neelam,AUTO with variety,53,2.814,0.025,2.185,-0.033
+Mango,Neelam,Ridge A(W) + variety,53,2.826,0.042,2.191,-0.042
+Mango,Neelam,variety mean,53,2.899,0.031,2.207,-0.097
+Mango,Neelam,"Ridge A(W), variety-centred",53,2.92,0.099,2.222,-0.114
+Mango,Neelam,"PLS SNV, variety-centred",53,2.923,0.035,2.215,-0.115
+Mango,Neelam,PCR A(W),53,2.937,0.03,2.502,-0.125
+Mango,Neelam,PLS A(W),53,2.957,0.096,2.5,-0.142
+Mango,Neelam,Ridge A(W),53,3.008,0.09,2.535,-0.181
+Mango,Neelam,PLS A(DW),53,3.179,0.045,2.682,-0.319
+Mango,Neelam,AUTO spectra-only,53,3.191,0.317,2.703,-0.337
+Mango,Neelam,KRR SNV,53,3.195,0.063,2.607,-0.332
+Mango,Neelam,PLS raw,53,3.261,0.031,2.736,-0.388
+Mango,Neelam,RF A(W),53,4.332,0.064,3.499,-1.448
+Mango,Neelam,fruit-type mean,53,5.585,0.022,5.101,-3.07
+Mango,Totapuri,AUTO with variety,62,2.179,0.14,1.68,0.053
+Mango,Totapuri,Ridge A(W) + variety,62,2.188,0.146,1.694,0.045
+Mango,Totapuri,"Ridge A(W), variety-centred",62,2.227,0.091,1.715,0.012
+Mango,Totapuri,variety mean,62,2.362,0.082,1.901,-0.111
+Mango,Totapuri,"PLS SNV, variety-centred",62,2.391,0.205,1.908,-0.143
+Mango,Totapuri,PLS raw,62,2.636,0.184,2.098,-0.387
+Mango,Totapuri,Ridge A(W),62,2.71,0.119,2.198,-0.463
+Mango,Totapuri,AUTO spectra-only,62,2.736,0.218,2.193,-0.495
+Mango,Totapuri,PLS A(W),62,2.756,0.129,2.233,-0.513
+Mango,Totapuri,PCR A(W),62,2.793,0.092,2.233,-0.553
+Mango,Totapuri,KRR SNV,62,2.99,0.051,2.342,-0.778
+Mango,Totapuri,PLS A(DW),62,3.104,0.289,2.453,-0.927
+Mango,Totapuri,RF A(W),62,3.408,0.075,2.785,-1.312
+Mango,Totapuri,fruit-type mean,62,4.723,0.014,4.161,-3.438
+Mango,all,AUTO with variety,115,2.493,0.067,1.913,0.761
+Mango,all,Ridge A(W) + variety,115,2.503,0.076,1.923,0.759
+Mango,all,"Ridge A(W), variety-centred",115,2.571,0.022,1.948,0.746
+Mango,all,variety mean,115,2.623,0.025,2.042,0.735
+Mango,all,"PLS SNV, variety-centred",115,2.652,0.082,2.049,0.729
+Mango,all,PLS A(W),115,2.85,0.111,2.356,0.687
+Mango,all,Ridge A(W),115,2.852,0.104,2.353,0.687
+Mango,all,PCR A(W),115,2.86,0.059,2.357,0.685
+Mango,all,PLS raw,115,2.942,0.079,2.392,0.667
+Mango,all,AUTO spectra-only,115,2.957,0.224,2.428,0.662
+Mango,all,KRR SNV,115,3.086,0.045,2.464,0.634
+Mango,all,PLS A(DW),115,3.142,0.138,2.558,0.62
+Mango,all,RF A(W),115,3.862,0.003,3.114,0.426
+Mango,all,fruit-type mean,115,5.138,0.006,4.594,-0.016
