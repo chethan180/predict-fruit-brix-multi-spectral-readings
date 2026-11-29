@@ -1,0 +1,90 @@
+== basic
+{'files': 442, 'rows per file': {30: 441, 10: 1}, 'brix not constant in file': 0, 'missing values': 0, 'files with a zero reading': 2, 'duplicate spectra': 0}
+
+== varieties
+                        files  fruit_ids  physical_fruits  brix_mean  brix_sd  brix_min  brix_max
+fruit_type variety                                                                               
+Guava      Indian           2          1                1       6.25     0.35      6.00      6.50
+           Red guava      136         67               41       9.48     1.22      7.10     12.10
+           Thai guava      11          4                4       8.09     0.93      6.90      9.30
+           White guava    177         88               59      12.48     1.82      5.50     16.70
+Mango      Neelam          54         27               27      25.69     2.80     18.39     30.10
+           Totapuri        62         26               26      16.71     2.26     10.90     21.46
+
+== duplicate guava ids (pairs, id offsets)
+(55, [100])
+
+== spread of the 30 readings (CV %)
+{'median of files': 0.22, '90% of files below': 1.67, 'files over 1%': 61, 'files over 5%': 9, 'max': 70.6, 'files with a jump > 2x between two readings': 7}
+
+== white-tile files
+['Red_guava__fruit_0003__subsample_02.csv', 'Red_guava__fruit_0005__subsample_01.csv', 'Thai_guava__fruit_0001__subsample_01.csv', 'Thai_guava__fruit_0001__subsample_02.csv', 'Thai_guava__fruit_0001__subsample_03.csv', 'Thai_guava__fruit_0002__subsample_01.csv', 'Thai_guava__fruit_0002__subsample_02.csv', 'Thai_guava__fruit_0002__subsample_03.csv']
+
+== low-gain files
+(26, '2026-09-25 11:17:36+05:30', '2026-09-25 12:26:41+05:30', [2])
+
+== reference gaps
+{'no white reference': ['Indian__fruit_0160__subsample_01.csv', 'Indian__fruit_0160__subsample_02.csv'], 'Guava gap hours (median, max)': (397.1, 457.9), 'Mango gap hours (median, max)': (0.7, 3.6), 'white refs used': {'white_2026-09-09_device_1_channel_1.csv': 204, 'white_2026-09-09_device_2_channel_2.csv': 120, 'white_2026-08-13_device_2_channel_2.csv': 42, 'white_2026-08-10_device_1_channel_1.csv': 30, 'white_2026-08-01_device_1_channel_1.csv': 12, 'white_2026-08-05_device_1_channel_1.csv': 11, 'white_2026-08-06_device_1_channel_1.csv': 11, 'white_2026-08-01_device_2_channel_2.csv': 10}}
+
+== negative / invalid absorbance
+{'files with any A(W) < 0': 375, 'files with any A(D,W) invalid': 187, 'files with a reference': 440}
+
+== per channel
+channel  nm  AW_negative  ADW_invalid
+      A 410            5          182
+      B 435            5           28
+      C 460            8           41
+      D 485            8           27
+      E 510            8           26
+      F 535            8           26
+      G 560            0           46
+      H 585            0           26
+      R 610            9           27
+      I 645            0           26
+      S 680            9           26
+      J 705            0           26
+      T 730          261           26
+      U 760          103           26
+      V 810          139           27
+      W 860          278           27
+      K 900          359           26
+      L 940          166           26
+
+== brix difference between sides
+    variety  fruits  mean side diff  max side diff
+     Indian       1            0.50           0.50
+     Neelam      27            1.41           9.51
+  Red guava      41            0.55           4.80
+ Thai guava       4            0.65           0.90
+   Totapuri      26            1.09           3.10
+White guava      58            0.69           2.60
+
+== date x device x variety
+variety            Indian  Neelam  Red guava  Thai guava  Totapuri  White guava
+time       device                                                              
+2026-07-30 1            2       0          0           0         0            0
+2026-08-01 1            0       6          0           0         6            0
+           2            0       6          0           0         4            0
+2026-08-05 1            0       0          0           0        11            0
+2026-08-06 1            0       0          0           0        11            0
+2026-08-10 1            0       0          0           0        30            0
+2026-08-13 2            0      42          0           0         0            0
+2026-09-09 1            0       0          4           0         0            6
+           2            0       0          6           5         0            7
+2026-09-10 1            0       0          2           6         0            1
+2026-09-24 1            0       0         11           0         0           12
+           2            0       0         11           0         0           12
+2026-09-25 1            0       0         18           0         0           22
+           2            0       0         18           0         0           21
+2026-09-26 1            0       0         20           0         0           20
+           2            0       0         20           0         0           20
+2026-09-28 1            0       0         26           0         0           56
+
+== notes
+{'Defect': 8, 'Side A': 4, 'Side B': 4, 'C': 1, 'Possibility of side mismatch': 1, 'Refractometer measured at 20 deg, fruit at 24 deg': 1, 'A side': 1, 'B side': 1, 'Handheld 16.5': 1, 'Handheld 15': 1, 'Side A - 3': 1, 'Side B - 3': 1}
+
+== flags
+{'no_white_ref': 2, 'white_tile': 8, 'low_gain': 26, 'noisy': 9, 'zero_channel': 2, 'defect_note': 8, 'old_white_ref': 287}
+
+== kept for modelling
+(397, 'files,', 154, 'fruits')
