@@ -5,14 +5,14 @@
                         files  fruit_ids  physical_fruits  brix_mean  brix_sd  brix_min  brix_max
 fruit_type variety                                                                               
 Guava      Indian           2          1                1       6.25     0.35      6.00      6.50
-           Red guava      136         67               41       9.48     1.22      7.10     12.10
+           Red guava      136         67               40       9.48     1.22      7.10     12.10
            Thai guava      11          4                4       8.09     0.93      6.90      9.30
-           White guava    177         88               59      12.48     1.82      5.50     16.70
+           White guava    177         88               58      12.48     1.82      5.50     16.70
 Mango      Neelam          54         27               27      25.69     2.80     18.39     30.10
            Totapuri        62         26               26      16.71     2.26     10.90     21.46
 
 == duplicate guava ids (pairs, id offsets)
-(55, [100])
+(57, [100])
 
 == spread of the 30 readings (CV %)
 {'median of files': 0.22, '90% of files below': 1.67, 'files over 1%': 61, 'files over 5%': 9, 'max': 70.6, 'files with a jump > 2x between two readings': 7}
@@ -54,7 +54,7 @@ channel  nm  AW_negative  ADW_invalid
     variety  fruits  mean side diff  max side diff
      Indian       1            0.50           0.50
      Neelam      27            1.41           9.51
-  Red guava      41            0.55           4.80
+  Red guava      40            0.54           4.80
  Thai guava       4            0.65           0.90
    Totapuri      26            1.09           3.10
 White guava      58            0.69           2.60
@@ -87,4 +87,4 @@ time       device
 {'no_white_ref': 2, 'white_tile': 8, 'low_gain': 26, 'noisy': 9, 'zero_channel': 2, 'defect_note': 8, 'old_white_ref': 287}
 
 == kept for modelling
-(397, 'files,', 154, 'fruits')
+(397, 'files,', 153, 'fruits')

@@ -21,16 +21,25 @@ class DataChecks:
 
     def physical_fruits(self):
         # guava fruit N (device 1) and N+100 (device 2) are the same fruit:
-        # same day, same sample_name, same brix on the sides. give both one id
-        first = {}
-        phys = {}
+        # same variety, same day and same sample_name, one id on each device. give both one id
+        groups = {}
         for fid in sorted(self.t["fruit_id"].unique()):
-            d = self.t[self.t["fruit_id"] == fid].sort_values("subsample")
-            key = (d["fruit_type"].iloc[0], str(d["time"].min().date()), d["sample_name"].iloc[0],
-                   tuple(sorted(d["brix"]))[:2])
-            if key not in first:
-                first[key] = fid
-            phys[fid] = first[key]
+            d = self.t[self.t["fruit_id"] == fid]
+            key = (d["fruit_type"].iloc[0], d["variety"].iloc[0], str(d["time"].min().date()),
+                   d["sample_name"].iloc[0])
+            if key not in groups:
+                groups[key] = []
+            groups[key].append((fid, d["device"].iloc[0]))
+        phys = {}
+        for key in groups:
+            ids = groups[key]
+            devices = sorted([dev for fid, dev in ids])
+            if len(ids) == 2 and devices == [1, 2]:
+                for fid, dev in ids:
+                    phys[fid] = ids[0][0]
+            else:
+                for fid, dev in ids:   # e.g. several mangos called "Mango" on one device: different fruits
+                    phys[fid] = fid
         return phys
 
     def duplicate_pairs(self):

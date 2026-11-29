@@ -28,18 +28,11 @@
 
 \section{Business understanding}
 
-The goal is to predict how sweet a guava or a mango is, measured as °Brix with a refractometer, from an
-18-band light sensor (410--940\,nm), without cutting the fruit. Before building any model I wanted to
-understand the data and check if it can be trusted, so this week I went through every file.
+The task is to predict the sweetness of a fruit using an 18-band light sensor (410-940 nm) without cutting the fruit. The ground truth is °Brix (grams of sugar in 100 g of juice), measured with a refractometer: more sugar makes the juice bend light more, and the refractometer turns this bending into °Brix. This is what we need to model from the 18-band readings.
 
 \section{Data understanding}
 
-The data has 442 CSV files, one per measured side of a fruit (subsample), and 18 reference scans
-(9 white, 9 dark). Each file has about 30 readings of the 18 channels and one Brix value. There are 6
-varieties: Red guava (136 files), White guava (177), Thai guava (11), Indian guava (2), Neelam mango (54) and
-Totapuri mango (62). Brix depends a lot on the variety (Figure~\ref{fig:brix}): Neelam is 25.7 on average,
-Totapuri 16.7, White guava 12.5 and Red guava 9.5. The basics are clean: Brix is the same in every row of a
-file, there are no missing values and no duplicate spectra, and 441 files have 30 readings (one has 10).
+\textbf{Observation 1:} The data has 442 CSV files, and each file is measured on one side of a fruit, and we have 18 reference scans(9 white and 9 black). Each of these files contains 30 readings over 18 wavelengths and 1 Brix value. The reference scans are used to get the ideal total absorption in black and the ideal total reflectance in white. In the 442 CSV files, there are 6 varieties: Red guava (136 files), White guava (177 files), Thai guava (11 files), Indian guava (2 files), Neelam mango (54 files) and Totapuri mango (62 files), and Brix depends a lot on the variety (Figure~\ref{fig:brix}). Brix is the same in every row of the file. There are no missing values and no duplicate spectra (no two files have the same readings), and 441 of them have 30 readings, and 1 has only 10.
 
 \begin{figure}[h]
   \centering
@@ -48,23 +41,13 @@ file, there are no missing values and no duplicate spectra, and 441 files have 3
   \label{fig:brix}
 \end{figure}
 
-\textbf{Problem 1: the same guava has two IDs.} Guava fruit $N$ scanned on device 1 and fruit $N{+}100$
-scanned on device 2 are the same physical fruit: same day, same sample name and exactly the same Brix on
-every side. There are 55 such pairs, so the 213 fruit IDs are really 158 fruits. Both copies must
-stay on the same side of any train/test split, so I added a physical fruit ID.
+\textbf{Observation 2:} The guava fruit n scanned with the 1st device and the fruit n+100 scanned with the 2nd device have the same sample name, same date, and almost always the same Brix on each side. There are 57 such pairs, so a total of 213 (160 Guava) actually have only 156 (103 Guava) unique fruit IDs, but are measured with different device IDs. While training, both must be in train or both must be in test, or it can cause a data leak.
 
-\textbf{Problem 2: some scans are not fruit.} 8 files (6 of the 11 Thai guava files and 2 Red guava files)
-have the same counts as the white tile, so the sensor was not reading fruit. Only 2 real Thai fruits are
-left. 26 guava files from device 2 on 25 Sep (11:17 to 12:27) are about 30 times darker than all other
-files, even darker than the dark scan. In 23 of them the 30 readings are frozen (each channel only takes one
-or two values), because the signal is so small.
 
-\textbf{Problem 3: the 30 readings are not always stable.} I measured the spread of the 30 readings in each
-file as the coefficient of variation (standard deviation divided by the average). For half of the files it is
-0.22\% or less and 90\% of files are below 1.7\%, so averaging is safe there. But 61 files are above 1\% and 9
-are above 5\%. In the worst file (White guava 0057) the readings jump about 60 times at reading 15
-(Figure~\ref{fig:spread}), so the sensor was probably not on the fruit for the first 14 readings and the
-average of that file means nothing.
+\textbf{Observation 3:} Some scans are not fruit. In 8 files (6 of the Thai guava files and 2 of the red guava files), we get the same readings as we get from a white tile. So the sensor was not reading the fruit this might be an error and will be excluded from training. Also, 26 guava files from device 2 are about 30 times darker than all other files, and even darker than the dark scan. The sensor setting can be different in that session, and there is no white or dark scan with that setting, so their absorbance values are not correct. In 23 of these files, the 30 readings at each wavelength show only one or two values, because the signal is too small for the sensor to see any change. These 26 files are second copies of 13 guavas that were also scanned normally on device 1, so excluding them does not lose any fruit.
+
+
+\textbf{Observation 4:} I measured the spread (S.D.) of the 30 readings in each file; the standard deviation divided by the average for the first half of the files is <0.22\% and <1.7\% for 90\% of the files. But 61 files are above 1\%, and 9 files are above 5\%. In the worst-case file, the reading jumped 60 times after 14 readings (Figure~\ref{fig:spread}). This might be a sensor issue.  
 
 \begin{figure}[h]
   \centering
@@ -74,33 +57,23 @@ average of that file means nothing.
   \label{fig:spread}
 \end{figure}
 
-\textbf{Problem 4: the calibration is weak.} There is no white scan during the guava sessions (24--28 Sep),
-so all guava uses the 9 Sep scan: the median gap is 16.5 days (up to 19 days). For mango the gap is at most
-3.6 hours. The Indian guava was scanned before the first reference, so it has none. Also, 375 of the 440
-files with a reference have $A^{(W)} = -\log_{10}(I/W) < 0$ in at least one channel, which means the fruit
-returned more light than the white tile. This happens almost only in NIR (359 files at 900\,nm), where the
-sugar signal should be. The dark-corrected
-absorbance is not defined in 187 files, mostly at 410\,nm, where the fruit is below the dark level.
+\textbf{Observation 5:} There is no white scan in the guava sessions (24-28 September), so all the guavas use the 9 September scan; the median gap is around 16.5 days, but for mango the gap is at just 3.6 hours which is on the same day. This might affect training because the sensor can drift in 16 days, so I am flagging it here. The Indian guava is scanned before the first reference so it has no reference at all, I am thinking to see how to process this by using a similar calibration based on the readings. Also, 375 of the 440 files that have a reference have $A^{(W)} = -\log_{10}(I/W) < 0$ at least at one wavelength, which means the fruit gave back more light than the white tile. This happens mostly in NIR (359 files at 900\,nm), which is the region where we expect the sugar signal. The dark-corrected absorbance $A^{(D,W)}$ can not be computed in 187 files, mostly at 410\,nm, because there the fruit reading is lower than the dark reading.
 
-\textbf{Smaller points.} The two sides of a fruit differ in Brix by 0.55 (Red guava) to 1.41 (Neelam) on
-average, and Neelam M0002 reads 18.4 on one side and 27.9 on the other. White guava G0035 has Brix 5.5--6.0
-while its variety averages 12.5. The notes mark 8 files as ``Defect''.
+
+\textbf{Observation 6:} The 2 sides of the same fruit differ in Brix by 0.55 on average for Red guava (least) up to 1.41 for Neelam (highest), and Neelam M0002 reads 18.4 on one side and 27.9 on the other, which looks like a recording mistake.
 
 \section{Data preparation (so far)}
 
 For each file I average the readings per channel, put the channels in wavelength order, and match the
-latest white and dark scan of the same device taken before the fruit (the reference type comes from the
-file name, because the metadata inside is wrong). Then I compute $A^{(W)}$ and $A^{(D,W)} = -\log_{10}\big((I-D)/(W-D)\big)$, keeping NaN where they are not
-defined, and add the physical fruit ID. I did not delete anything. Every file gets quality flags instead:
-45 files are flagged (2 without a white reference, 8 white tile, 26 low gain, 9 with unstable readings), and
-the ``Defect'' notes and the old guava reference are marked too. The result is one row per file in
-\texttt{outputs/sample\_table.csv}.
+latest white and dark scan of the same device taken before the fruit (the reference type is from the file name). Then I compute $A^{(W)}$ and $A^{(D,W)}$ from the given formulas and keeping Null where they are not
+defined. I have added  quality flags for each file:
+45 files are flagged (2 without a white tile reference, 8 white tile, 26 low gain, 9 with unstable readings). The result is one row per file in
+\texttt{outputs/sample\_table.csv} in github.
 
 \section{Plan for next week}
 
-I will follow CRISP-DM and continue the preparation and cleaning: decide what to do with the flagged files
-(for the unstable ones, drop them or keep only their steady readings) and check the duplicate IDs and the
-odd scans with the course staff. Then I will start modelling, beginning with the mean baselines and PLS
-with validation grouped by physical fruit.
+I will follow CRISP-DM and continue the preparation and cleaning, Initially I am thinking to exclude the flagged files
+(for the unstable ones, drop them or keep only their steady readings) If there are not enough readings I will see if I  can use them by modifying the data somehow. Then I will start modelling, beginning with the mean baselines and PLS
+with validation grouped by physical fruit. Then move onto next strategies based on the results I get from it
 
 \end{document}
