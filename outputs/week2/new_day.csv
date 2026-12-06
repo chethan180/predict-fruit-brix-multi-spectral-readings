@@ -1,0 +1,13 @@
+fruit_type,model,features,RMSE
+Guava,variety mean,-,1.772
+Guava,Extra trees,A(W)+variety,1.681
+Guava,Random forest,A(W)+variety,1.693
+Guava,SVR linear,A(W)+variety,1.733
+Guava,Ridge,A(W)+variety,1.696
+Guava,Gaussian process,A(W),1.858
+Mango,variety mean,-,2.661
+Mango,Extra trees,A(W)+variety,3.104
+Mango,Random forest,A(W)+variety,3.653
+Mango,SVR linear,A(W)+variety,2.926
+Mango,Ridge,A(W)+variety,2.785
+Mango,Gaussian process,A(W),5.293

@@ -94,3 +94,54 @@ def plot_negative(per_ch):
     ax.tick_params(axis="x", labelsize=7, rotation=45)
     ax.legend(fontsize=7)
     save(fig, "negative_absorbance.png")
+
+
+def plot_models(R):
+    os.makedirs(OUT + "/week2/figures", exist_ok=True)
+    colors = {"baseline": "#555555", "auto": "#d95f0e"}
+    fig, ax = plt.subplots(1, 2, figsize=(11, 6))
+    for i in range(2):
+        fruit = ["Guava", "Mango"][i]
+        r = R[(R["fruit_type"] == fruit) & (R["variety"] == "all")]
+        # best feature set of every model, spectra-only and with variety shown separately
+        r = r.assign(group=np.where(r["features"] == "A(W)+variety", " (+variety)", ""))
+        r = r.loc[r.groupby(["model", "group"])["RMSE"].idxmin()].sort_values("RMSE")
+        names = r["model"] + r["group"]
+        col = []
+        for k in range(len(r)):
+            row = r.iloc[k]
+            default = "#e6a100" if row["group"] else "#2c7fb8"
+            col.append(colors.get(row["family"], default))
+        ax[i].barh(names, r["RMSE"], color=col)
+        ax[i].axvline(r[r["model"] == "variety mean"]["RMSE"].iloc[0], color="k", ls="--", lw=1)
+        ax[i].invert_yaxis()
+        ax[i].tick_params(axis="y", labelsize=6.5)
+        ax[i].set_xlim(0, r["RMSE"].quantile(0.95) * 1.15)
+        ax[i].set_title(fruit + ": RMSE (Brix); dashed = variety mean", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(OUT + "/week2/figures/all_models.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_predictions(P):
+    show = ["variety mean", "AUTO (spectra only)", "AUTO (with variety)"]
+    fig, ax = plt.subplots(2, 3, figsize=(9, 5.5))
+    for i in range(2):
+        fruit = ["Guava", "Mango"][i]
+        for j in range(3):
+            d = P[(P["fruit_type"] == fruit) & (P["model"] == show[j]) & (P["repeat"] == 0)]
+            for v in sorted(d["variety"].unique()):
+                x = d[d["variety"] == v]
+                ax[i][j].scatter(x["brix"], x["pred"], s=7, alpha=0.7, color=COL[v], label=v)
+            lo, hi = d["brix"].min() - 1, d["brix"].max() + 1
+            ax[i][j].plot([lo, hi], [lo, hi], "k--", lw=0.7)
+            ax[i][j].set_title(fruit + ": " + show[j], fontsize=8)
+            ax[i][j].tick_params(labelsize=7)
+            if j == 0:
+                ax[i][j].set_ylabel("predicted Brix", fontsize=8)
+                ax[i][j].legend(fontsize=6)
+            if i == 1:
+                ax[i][j].set_xlabel("measured Brix", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT + "/week2/figures/actual_vs_pred.png", dpi=150)
+    plt.close(fig)

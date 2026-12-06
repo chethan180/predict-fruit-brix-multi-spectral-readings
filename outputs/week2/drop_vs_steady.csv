@@ -1,0 +1,17 @@
+fruit_type,model,n,fruits,RMSE,RMSE_sd,MAE,R2,option
+Guava,PLS,284,101,1.845,0.046,1.39,0.316,drop
+Guava,Ridge,284,101,1.829,0.048,1.395,0.328,drop
+Guava,fruit-type mean,284,101,2.248,0.005,1.862,-0.014,drop
+Guava,variety mean,284,101,1.701,0.01,1.314,0.419,drop
+Mango,PLS,115,53,2.85,0.111,2.356,0.687,drop
+Mango,Ridge,115,53,2.852,0.104,2.353,0.687,drop
+Mango,fruit-type mean,115,53,5.138,0.006,4.594,-0.016,drop
+Mango,variety mean,115,53,2.623,0.025,2.042,0.735,drop
+Guava,PLS,284,101,1.87,0.011,1.451,0.298,steady
+Guava,Ridge,284,101,1.862,0.033,1.452,0.304,steady
+Guava,fruit-type mean,284,101,2.236,0.002,1.859,-0.004,steady
+Guava,variety mean,284,101,1.688,0.008,1.301,0.428,steady
+Mango,PLS,115,53,2.896,0.018,2.388,0.677,steady
+Mango,Ridge,115,53,2.844,0.115,2.33,0.689,steady
+Mango,fruit-type mean,115,53,5.129,0.019,4.601,-0.012,steady
+Mango,variety mean,115,53,2.598,0.041,2.013,0.74,steady

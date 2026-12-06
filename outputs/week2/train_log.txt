@@ -1,0 +1,183 @@
+== drop : files 399  physical fruits 154
+== steady : files 407  physical fruits 154
+   Indian__fruit_0160__subsample_01.csv - kept 17 of 30 readings, used white taken 48 h later
+   Indian__fruit_0160__subsample_02.csv - kept 16 of 30 readings, used white taken 48 h later
+   Red_guava__fruit_0093__subsample_01.csv - kept 15 of 30 readings, CV now 0.23%
+   Red_guava__fruit_0112__subsample_02.csv - kept 26 of 30 readings, CV now 0.18%
+   White_guava__fruit_0057__subsample_01.csv - kept 15 of 30 readings, CV now 0.36%
+   White_guava__fruit_0059__subsample_02.csv - kept 25 of 30 readings, CV now 1.19%
+   White_guava__fruit_0062__subsample_01.csv - kept 23 of 30 readings, CV now 1.54%
+   White_guava__fruit_0065__subsample_01.csv - kept 10 of 30 readings, CV now 0.84%
+   White_guava__fruit_0080__subsample_01.csv - kept 29 of 30 readings, CV now 0.02%
+   Neelam__fruit_0028__subsample_01.csv - kept 28 of 30 readings, CV now 0.74%
+option                       drop  steady
+fruit_type model                         
+Guava      PLS              1.845   1.870
+           Ridge            1.829   1.862
+           fruit-type mean  2.248   2.236
+           variety mean     1.701   1.688
+Mango      PLS              2.850   2.896
+           Ridge            2.852   2.844
+           fruit-type mean  5.138   5.129
+           variety mean     2.623   2.598
+
+== Guava (all varieties)
+                 model     features     family  RMSE  RMSE_sd   MAE     R2
+           Extra trees A(W)+variety      trees 1.570    0.004 1.196  0.519
+         Random forest A(W)+variety      trees 1.594    0.017 1.224  0.504
+  k nearest neighbours A(W)+variety neighbours 1.623    0.067 1.231  0.485
+                 Lasso A(W)+variety     linear 1.625    0.018 1.250  0.485
+     Gradient boosting A(W)+variety      trees 1.629    0.006 1.263  0.482
+   AUTO (with variety)         auto       auto 1.633    0.030 1.250  0.479
+Hist gradient boosting A(W)+variety      trees 1.640    0.006 1.256  0.475
+           Elastic net A(W)+variety     linear 1.642    0.026 1.264  0.474
+      Gaussian process A(W)+variety     kernel 1.647    0.012 1.257  0.470
+                 Ridge A(W)+variety     linear 1.651    0.009 1.273  0.468
+        Bayesian ridge A(W)+variety     linear 1.662    0.011 1.277  0.461
+                   PLS A(W)+variety     latent 1.663    0.009 1.293  0.460
+                   PCR A(W)+variety     latent 1.666    0.018 1.295  0.458
+               SVR rbf A(W)+variety        SVM 1.674    0.035 1.267  0.453
+         Decision tree A(W)+variety      trees 1.679    0.021 1.296  0.450
+            SVR linear A(W)+variety        SVM 1.692    0.006 1.292  0.441
+          variety mean            -   baseline 1.697    0.009 1.313  0.438
+                 Huber A(W)+variety     linear 1.697    0.005 1.279  0.438
+      Gaussian process         A(W)     kernel 1.808    0.065 1.410  0.362
+      Gaussian process          SNV     kernel 1.815    0.054 1.435  0.357
+  k nearest neighbours          SNV neighbours 1.857    0.034 1.477  0.327
+         Random forest         A(W)      trees 1.858    0.025 1.456  0.327
+               SVR rbf         A(W)        SVM 1.858    0.067 1.448  0.326
+                 Huber          SNV     linear 1.863    0.039 1.443  0.323
+           Extra trees         A(W)      trees 1.867    0.038 1.464  0.320
+      Kernel ridge rbf A(W)+variety     kernel 1.869    0.031 1.329  0.318
+        Bayesian ridge          SNV     linear 1.871    0.049 1.473  0.316
+                 Lasso          SNV     linear 1.875    0.043 1.483  0.314
+         Random forest          SNV      trees 1.875    0.041 1.480  0.314
+                 Ridge          SNV     linear 1.876    0.036 1.486  0.313
+               SVR rbf          SNV        SVM 1.876    0.058 1.484  0.313
+Hist gradient boosting          SNV      trees 1.881    0.054 1.471  0.309
+           Elastic net          SNV     linear 1.884    0.044 1.492  0.307
+           Extra trees          SNV      trees 1.888    0.053 1.505  0.304
+     Gradient boosting         A(W)      trees 1.901    0.028 1.496  0.295
+Hist gradient boosting         A(W)      trees 1.907    0.024 1.495  0.290
+                   PLS          SNV     latent 1.911    0.042 1.506  0.287
+                   PCR          SNV     latent 1.911    0.028 1.513  0.288
+  k nearest neighbours         A(W) neighbours 1.912    0.050 1.480  0.286
+   AUTO (spectra only)         auto       auto 1.914    0.052 1.491  0.285
+                   PCR         A(W)     latent 1.920    0.076 1.473  0.279
+                 Huber         A(W)     linear 1.930    0.033 1.453  0.273
+        Bayesian ridge         A(W)     linear 1.934    0.058 1.454  0.270
+                   PLS          raw     latent 1.943    0.060 1.517  0.263
+            SVR linear          SNV        SVM 1.950    0.091 1.508  0.257
+     Linear regression          SNV     linear 1.956    0.107 1.518  0.252
+     Gradient boosting          SNV      trees 1.975    0.042 1.576  0.239
+                 Ridge         A(W)     linear 1.989    0.096 1.498  0.226
+     Linear regression         A(W)     linear 2.022    0.163 1.482  0.199
+                 Lasso         A(W)     linear 2.025    0.103 1.527  0.199
+           Elastic net         A(W)     linear 2.026    0.123 1.522  0.197
+      Kernel ridge rbf          SNV     kernel 2.026    0.035 1.509  0.199
+      Kernel ridge rbf         A(W)     kernel 2.032    0.037 1.493  0.194
+                   PLS         A(W)     latent 2.033    0.027 1.503  0.193
+     Linear regression A(W)+variety     linear 2.036    0.392 1.388  0.171
+         Decision tree         A(W)      trees 2.063    0.009 1.619  0.169
+         Decision tree          SNV      trees 2.133    0.086 1.697  0.111
+            SVR linear         A(W)        SVM 2.243    0.352 1.528  0.002
+       fruit-type mean            -   baseline 2.269    0.002 1.890 -0.005
+
+== Mango (all varieties)
+                 model     features     family  RMSE  RMSE_sd   MAE     R2
+            SVR linear A(W)+variety        SVM 2.507    0.027 1.870  0.761
+                 Huber A(W)+variety     linear 2.511    0.093 1.908  0.760
+                 Ridge A(W)+variety     linear 2.540    0.088 1.944  0.755
+Hist gradient boosting A(W)+variety      trees 2.542    0.041 1.993  0.754
+        Bayesian ridge A(W)+variety     linear 2.552    0.106 1.941  0.752
+         Random forest A(W)+variety      trees 2.564    0.073 1.997  0.750
+           Extra trees A(W)+variety      trees 2.568    0.092 1.994  0.749
+           Elastic net A(W)+variety     linear 2.573    0.112 1.962  0.748
+          variety mean            -   baseline 2.604    0.042 2.024  0.742
+                   PLS A(W)+variety     latent 2.625    0.137 2.023  0.738
+                 Lasso A(W)+variety     linear 2.627    0.056 2.026  0.738
+     Gradient boosting A(W)+variety      trees 2.631    0.092 2.090  0.737
+         Decision tree A(W)+variety      trees 2.636    0.075 2.047  0.736
+               SVR rbf A(W)+variety        SVM 2.652    0.119 2.123  0.732
+      Gaussian process A(W)+variety     kernel 2.659    0.102 2.069  0.731
+      Kernel ridge rbf A(W)+variety     kernel 2.667    0.154 2.080  0.729
+   AUTO (with variety)         auto       auto 2.671    0.172 2.068  0.728
+                   PCR A(W)+variety     latent 2.682    0.129 2.053  0.726
+  k nearest neighbours A(W)+variety neighbours 2.813    0.164 2.222  0.699
+     Linear regression A(W)+variety     linear 2.820    0.146 2.175  0.697
+                 Ridge         A(W)     linear 2.889    0.135 2.362  0.682
+        Bayesian ridge         A(W)     linear 2.890    0.133 2.359  0.682
+      Gaussian process         A(W)     kernel 2.900    0.108 2.395  0.680
+               SVR rbf          SNV        SVM 2.900    0.077 2.299  0.680
+      Kernel ridge rbf          SNV     kernel 2.902    0.127 2.320  0.680
+                   PCR         A(W)     latent 2.910    0.124 2.386  0.678
+           Elastic net         A(W)     linear 2.914    0.130 2.380  0.677
+                   PLS         A(W)     latent 2.935    0.029 2.418  0.673
+      Kernel ridge rbf         A(W)     kernel 2.936    0.040 2.403  0.672
+      Gaussian process          SNV     kernel 2.944    0.104 2.337  0.670
+                 Lasso         A(W)     linear 2.970    0.132 2.402  0.664
+        Bayesian ridge          SNV     linear 2.998    0.117 2.366  0.658
+                   PLS          raw     latent 3.032    0.155 2.458  0.650
+                 Huber         A(W)     linear 3.035    0.149 2.435  0.649
+                 Ridge          SNV     linear 3.044    0.154 2.398  0.647
+           Elastic net          SNV     linear 3.074    0.107 2.427  0.641
+     Linear regression         A(W)     linear 3.078    0.230 2.480  0.639
+                   PLS          SNV     latent 3.079    0.099 2.441  0.640
+            SVR linear          SNV        SVM 3.090    0.120 2.395  0.637
+            SVR linear         A(W)        SVM 3.107    0.092 2.527  0.633
+               SVR rbf         A(W)        SVM 3.112    0.163 2.555  0.631
+   AUTO (spectra only)         auto       auto 3.115    0.151 2.548  0.631
+                   PCR          SNV     latent 3.133    0.053 2.443  0.627
+                 Huber          SNV     linear 3.133    0.045 2.431  0.627
+     Linear regression          SNV     linear 3.141    0.187 2.462  0.624
+                 Lasso          SNV     linear 3.201    0.186 2.494  0.610
+           Extra trees         A(W)      trees 3.551    0.068 2.827  0.521
+         Random forest         A(W)      trees 3.632    0.063 2.909  0.499
+     Gradient boosting         A(W)      trees 3.714    0.053 2.934  0.476
+           Extra trees          SNV      trees 3.729    0.084 3.008  0.471
+     Gradient boosting          SNV      trees 3.760    0.087 3.064  0.463
+Hist gradient boosting         A(W)      trees 3.768    0.133 2.916  0.460
+         Random forest          SNV      trees 3.795    0.090 3.077  0.452
+  k nearest neighbours         A(W) neighbours 3.881    0.087 3.007  0.427
+Hist gradient boosting          SNV      trees 3.881    0.174 3.133  0.427
+  k nearest neighbours          SNV neighbours 4.224    0.108 3.378  0.322
+         Decision tree         A(W)      trees 4.475    0.292 3.438  0.237
+         Decision tree          SNV      trees 4.860    0.403 4.014  0.098
+       fruit-type mean            -   baseline 5.158    0.016 4.629 -0.011
+
+== per variety: variety mean, best single model, AUTO with variety
+Red guava    n=122  variety mean 1.28 | best 1.21 (Extra trees, A(W)+variety) | AUTO+variety 1.30
+White guava  n=162  variety mean 1.88 | best 1.76 (k nearest neighbours, A(W)+variety) | AUTO+variety 1.82
+Neelam       n= 54  variety mean 2.85 | best 2.85 (variety mean, -) | AUTO+variety 3.03
+Totapuri     n= 62  variety mean 2.37 | best 2.08 (SVR linear, A(W)+variety) | AUTO+variety 2.31
+Thai guava   n=  5  variety mean 1.83 | best 1.11 (PLS, SNV) | AUTO+variety 1.59
+Indian       n=  2  variety mean 4.92 | best 2.71 (Lasso, A(W)+variety) | AUTO+variety 3.18
+
+== what AUTO picked
+SVR rbf on A(W)                  6
+PLS on raw                       6
+SVR rbf on SNV                   5
+Ridge on A(W)                    2
+PLS on A(W)                      2
+Hist gradient boosting on SNV    1
+Extra trees on A(W)+variety               8
+Hist gradient boosting on A(W)+variety    7
+PCR on A(W)+variety                       3
+Random forest on A(W)+variety             3
+SVR rbf on A(W)+variety                   3
+PLS on A(W)+variety                       2
+
+== new collection day (leave one date out)
+fruit_type            model     features  RMSE
+     Guava     variety mean            - 1.772
+     Guava      Extra trees A(W)+variety 1.681
+     Guava    Random forest A(W)+variety 1.693
+     Guava       SVR linear A(W)+variety 1.733
+     Guava            Ridge A(W)+variety 1.696
+     Guava Gaussian process         A(W) 1.858
+     Mango     variety mean            - 2.661
+     Mango      Extra trees A(W)+variety 3.104
+     Mango    Random forest A(W)+variety 3.653
+     Mango       SVR linear A(W)+variety 2.926
+     Mango            Ridge A(W)+variety 2.785
+     Mango Gaussian process         A(W) 5.293

@@ -1,0 +1,473 @@
+fruit_type,model,features,n,fruits,RMSE,RMSE_sd,MAE,R2,variety,family
+Guava,AUTO (spectra only),auto,291,101,1.914,0.052,1.491,0.285,all,auto
+Guava,AUTO (with variety),auto,291,101,1.633,0.03,1.25,0.479,all,auto
+Guava,Bayesian ridge,A(W),291,101,1.934,0.058,1.454,0.27,all,linear
+Guava,Bayesian ridge,A(W)+variety,291,101,1.662,0.011,1.277,0.461,all,linear
+Guava,Bayesian ridge,SNV,291,101,1.871,0.049,1.473,0.316,all,linear
+Guava,Decision tree,A(W),291,101,2.063,0.009,1.619,0.169,all,trees
+Guava,Decision tree,A(W)+variety,291,101,1.679,0.021,1.296,0.45,all,trees
+Guava,Decision tree,SNV,291,101,2.133,0.086,1.697,0.111,all,trees
+Guava,Elastic net,A(W),291,101,2.026,0.123,1.522,0.197,all,linear
+Guava,Elastic net,A(W)+variety,291,101,1.642,0.026,1.264,0.474,all,linear
+Guava,Elastic net,SNV,291,101,1.884,0.044,1.492,0.307,all,linear
+Guava,Extra trees,A(W),291,101,1.867,0.038,1.464,0.32,all,trees
+Guava,Extra trees,A(W)+variety,291,101,1.57,0.004,1.196,0.519,all,trees
+Guava,Extra trees,SNV,291,101,1.888,0.053,1.505,0.304,all,trees
+Guava,Gaussian process,A(W),291,101,1.808,0.065,1.41,0.362,all,kernel
+Guava,Gaussian process,A(W)+variety,291,101,1.647,0.012,1.257,0.47,all,kernel
+Guava,Gaussian process,SNV,291,101,1.815,0.054,1.435,0.357,all,kernel
+Guava,Gradient boosting,A(W),291,101,1.901,0.028,1.496,0.295,all,trees
+Guava,Gradient boosting,A(W)+variety,291,101,1.629,0.006,1.263,0.482,all,trees
+Guava,Gradient boosting,SNV,291,101,1.975,0.042,1.576,0.239,all,trees
+Guava,Hist gradient boosting,A(W),291,101,1.907,0.024,1.495,0.29,all,trees
+Guava,Hist gradient boosting,A(W)+variety,291,101,1.64,0.006,1.256,0.475,all,trees
+Guava,Hist gradient boosting,SNV,291,101,1.881,0.054,1.471,0.309,all,trees
+Guava,Huber,A(W),291,101,1.93,0.033,1.453,0.273,all,linear
+Guava,Huber,A(W)+variety,291,101,1.697,0.005,1.279,0.438,all,linear
+Guava,Huber,SNV,291,101,1.863,0.039,1.443,0.323,all,linear
+Guava,Kernel ridge rbf,A(W),291,101,2.032,0.037,1.493,0.194,all,kernel
+Guava,Kernel ridge rbf,A(W)+variety,291,101,1.869,0.031,1.329,0.318,all,kernel
+Guava,Kernel ridge rbf,SNV,291,101,2.026,0.035,1.509,0.199,all,kernel
+Guava,Lasso,A(W),291,101,2.025,0.103,1.527,0.199,all,linear
+Guava,Lasso,A(W)+variety,291,101,1.625,0.018,1.25,0.485,all,linear
+Guava,Lasso,SNV,291,101,1.875,0.043,1.483,0.314,all,linear
+Guava,Linear regression,A(W),291,101,2.022,0.163,1.482,0.199,all,linear
+Guava,Linear regression,A(W)+variety,291,101,2.036,0.392,1.388,0.171,all,linear
+Guava,Linear regression,SNV,291,101,1.956,0.107,1.518,0.252,all,linear
+Guava,PCR,A(W),291,101,1.92,0.076,1.473,0.279,all,latent
+Guava,PCR,A(W)+variety,291,101,1.666,0.018,1.295,0.458,all,latent
+Guava,PCR,SNV,291,101,1.911,0.028,1.513,0.288,all,latent
+Guava,PLS,A(W),291,101,2.033,0.027,1.503,0.193,all,latent
+Guava,PLS,A(W)+variety,291,101,1.663,0.009,1.293,0.46,all,latent
+Guava,PLS,SNV,291,101,1.911,0.042,1.506,0.287,all,latent
+Guava,PLS,raw,291,101,1.943,0.06,1.517,0.263,all,latent
+Guava,Random forest,A(W),291,101,1.858,0.025,1.456,0.327,all,trees
+Guava,Random forest,A(W)+variety,291,101,1.594,0.017,1.224,0.504,all,trees
+Guava,Random forest,SNV,291,101,1.875,0.041,1.48,0.314,all,trees
+Guava,Ridge,A(W),291,101,1.989,0.096,1.498,0.226,all,linear
+Guava,Ridge,A(W)+variety,291,101,1.651,0.009,1.273,0.468,all,linear
+Guava,Ridge,SNV,291,101,1.876,0.036,1.486,0.313,all,linear
+Guava,SVR linear,A(W),291,101,2.243,0.352,1.528,0.002,all,SVM
+Guava,SVR linear,A(W)+variety,291,101,1.692,0.006,1.292,0.441,all,SVM
+Guava,SVR linear,SNV,291,101,1.95,0.091,1.508,0.257,all,SVM
+Guava,SVR rbf,A(W),291,101,1.858,0.067,1.448,0.326,all,SVM
+Guava,SVR rbf,A(W)+variety,291,101,1.674,0.035,1.267,0.453,all,SVM
+Guava,SVR rbf,SNV,291,101,1.876,0.058,1.484,0.313,all,SVM
+Guava,fruit-type mean,-,291,101,2.269,0.002,1.89,-0.005,all,baseline
+Guava,k nearest neighbours,A(W),291,101,1.912,0.05,1.48,0.286,all,neighbours
+Guava,k nearest neighbours,A(W)+variety,291,101,1.623,0.067,1.231,0.485,all,neighbours
+Guava,k nearest neighbours,SNV,291,101,1.857,0.034,1.477,0.327,all,neighbours
+Guava,variety mean,-,291,101,1.697,0.009,1.313,0.438,all,baseline
+Mango,AUTO (spectra only),auto,116,53,3.115,0.151,2.548,0.631,all,auto
+Mango,AUTO (with variety),auto,116,53,2.671,0.172,2.068,0.728,all,auto
+Mango,Bayesian ridge,A(W),116,53,2.89,0.133,2.359,0.682,all,linear
+Mango,Bayesian ridge,A(W)+variety,116,53,2.552,0.106,1.941,0.752,all,linear
+Mango,Bayesian ridge,SNV,116,53,2.998,0.117,2.366,0.658,all,linear
+Mango,Decision tree,A(W),116,53,4.475,0.292,3.438,0.237,all,trees
+Mango,Decision tree,A(W)+variety,116,53,2.636,0.075,2.047,0.736,all,trees
+Mango,Decision tree,SNV,116,53,4.86,0.403,4.014,0.098,all,trees
+Mango,Elastic net,A(W),116,53,2.914,0.13,2.38,0.677,all,linear
+Mango,Elastic net,A(W)+variety,116,53,2.573,0.112,1.962,0.748,all,linear
+Mango,Elastic net,SNV,116,53,3.074,0.107,2.427,0.641,all,linear
+Mango,Extra trees,A(W),116,53,3.551,0.068,2.827,0.521,all,trees
+Mango,Extra trees,A(W)+variety,116,53,2.568,0.092,1.994,0.749,all,trees
+Mango,Extra trees,SNV,116,53,3.729,0.084,3.008,0.471,all,trees
+Mango,Gaussian process,A(W),116,53,2.9,0.108,2.395,0.68,all,kernel
+Mango,Gaussian process,A(W)+variety,116,53,2.659,0.102,2.069,0.731,all,kernel
+Mango,Gaussian process,SNV,116,53,2.944,0.104,2.337,0.67,all,kernel
+Mango,Gradient boosting,A(W),116,53,3.714,0.053,2.934,0.476,all,trees
+Mango,Gradient boosting,A(W)+variety,116,53,2.631,0.092,2.09,0.737,all,trees
+Mango,Gradient boosting,SNV,116,53,3.76,0.087,3.064,0.463,all,trees
+Mango,Hist gradient boosting,A(W),116,53,3.768,0.133,2.916,0.46,all,trees
+Mango,Hist gradient boosting,A(W)+variety,116,53,2.542,0.041,1.993,0.754,all,trees
+Mango,Hist gradient boosting,SNV,116,53,3.881,0.174,3.133,0.427,all,trees
+Mango,Huber,A(W),116,53,3.035,0.149,2.435,0.649,all,linear
+Mango,Huber,A(W)+variety,116,53,2.511,0.093,1.908,0.76,all,linear
+Mango,Huber,SNV,116,53,3.133,0.045,2.431,0.627,all,linear
+Mango,Kernel ridge rbf,A(W),116,53,2.936,0.04,2.403,0.672,all,kernel
+Mango,Kernel ridge rbf,A(W)+variety,116,53,2.667,0.154,2.08,0.729,all,kernel
+Mango,Kernel ridge rbf,SNV,116,53,2.902,0.127,2.32,0.68,all,kernel
+Mango,Lasso,A(W),116,53,2.97,0.132,2.402,0.664,all,linear
+Mango,Lasso,A(W)+variety,116,53,2.627,0.056,2.026,0.738,all,linear
+Mango,Lasso,SNV,116,53,3.201,0.186,2.494,0.61,all,linear
+Mango,Linear regression,A(W),116,53,3.078,0.23,2.48,0.639,all,linear
+Mango,Linear regression,A(W)+variety,116,53,2.82,0.146,2.175,0.697,all,linear
+Mango,Linear regression,SNV,116,53,3.141,0.187,2.462,0.624,all,linear
+Mango,PCR,A(W),116,53,2.91,0.124,2.386,0.678,all,latent
+Mango,PCR,A(W)+variety,116,53,2.682,0.129,2.053,0.726,all,latent
+Mango,PCR,SNV,116,53,3.133,0.053,2.443,0.627,all,latent
+Mango,PLS,A(W),116,53,2.935,0.029,2.418,0.673,all,latent
+Mango,PLS,A(W)+variety,116,53,2.625,0.137,2.023,0.738,all,latent
+Mango,PLS,SNV,116,53,3.079,0.099,2.441,0.64,all,latent
+Mango,PLS,raw,116,53,3.032,0.155,2.458,0.65,all,latent
+Mango,Random forest,A(W),116,53,3.632,0.063,2.909,0.499,all,trees
+Mango,Random forest,A(W)+variety,116,53,2.564,0.073,1.997,0.75,all,trees
+Mango,Random forest,SNV,116,53,3.795,0.09,3.077,0.452,all,trees
+Mango,Ridge,A(W),116,53,2.889,0.135,2.362,0.682,all,linear
+Mango,Ridge,A(W)+variety,116,53,2.54,0.088,1.944,0.755,all,linear
+Mango,Ridge,SNV,116,53,3.044,0.154,2.398,0.647,all,linear
+Mango,SVR linear,A(W),116,53,3.107,0.092,2.527,0.633,all,SVM
+Mango,SVR linear,A(W)+variety,116,53,2.507,0.027,1.87,0.761,all,SVM
+Mango,SVR linear,SNV,116,53,3.09,0.12,2.395,0.637,all,SVM
+Mango,SVR rbf,A(W),116,53,3.112,0.163,2.555,0.631,all,SVM
+Mango,SVR rbf,A(W)+variety,116,53,2.652,0.119,2.123,0.732,all,SVM
+Mango,SVR rbf,SNV,116,53,2.9,0.077,2.299,0.68,all,SVM
+Mango,fruit-type mean,-,116,53,5.158,0.016,4.629,-0.011,all,baseline
+Mango,k nearest neighbours,A(W),116,53,3.881,0.087,3.007,0.427,all,neighbours
+Mango,k nearest neighbours,A(W)+variety,116,53,2.813,0.164,2.222,0.699,all,neighbours
+Mango,k nearest neighbours,SNV,116,53,4.224,0.108,3.378,0.322,all,neighbours
+Mango,variety mean,-,116,53,2.604,0.042,2.024,0.742,all,baseline
+Guava,AUTO (spectra only),auto,2,1,4.571,0.148,4.56,-333.585,Indian,auto
+Guava,AUTO (with variety),auto,2,1,3.183,0.369,3.175,-162.527,Indian,auto
+Guava,Bayesian ridge,A(W),2,1,3.941,0.225,3.94,-248.041,Indian,linear
+Guava,Bayesian ridge,A(W)+variety,2,1,3.684,0.306,3.683,-217.194,Indian,linear
+Guava,Bayesian ridge,SNV,2,1,4.072,0.167,4.07,-264.541,Indian,linear
+Guava,Decision tree,A(W),2,1,4.178,0.686,4.084,-283.367,Indian,trees
+Guava,Decision tree,A(W)+variety,2,1,3.245,0.242,3.236,-168.154,Indian,trees
+Guava,Decision tree,SNV,2,1,3.745,0.516,3.739,-226.213,Indian,trees
+Guava,Elastic net,A(W),2,1,3.993,0.114,3.987,-254.285,Indian,linear
+Guava,Elastic net,A(W)+variety,2,1,3.022,0.25,3.015,-145.745,Indian,linear
+Guava,Elastic net,SNV,2,1,3.969,0.232,3.968,-251.664,Indian,linear
+Guava,Extra trees,A(W),2,1,4.317,0.213,4.309,-297.677,Indian,trees
+Guava,Extra trees,A(W)+variety,2,1,2.969,0.072,2.955,-140.087,Indian,trees
+Guava,Extra trees,SNV,2,1,4.122,0.158,4.12,-271.076,Indian,trees
+Guava,Gaussian process,A(W),2,1,3.899,0.347,3.895,-243.509,Indian,kernel
+Guava,Gaussian process,A(W)+variety,2,1,4.467,0.304,4.465,-319.188,Indian,kernel
+Guava,Gaussian process,SNV,2,1,3.501,0.236,3.479,-195.7,Indian,kernel
+Guava,Gradient boosting,A(W),2,1,3.947,0.554,3.93,-251.557,Indian,trees
+Guava,Gradient boosting,A(W)+variety,2,1,3.475,0.321,3.468,-193.307,Indian,trees
+Guava,Gradient boosting,SNV,2,1,3.709,0.228,3.661,-219.684,Indian,trees
+Guava,Hist gradient boosting,A(W),2,1,4.013,0.308,3.984,-257.696,Indian,trees
+Guava,Hist gradient boosting,A(W)+variety,2,1,3.55,0.137,3.544,-200.871,Indian,trees
+Guava,Hist gradient boosting,SNV,2,1,3.903,0.173,3.9,-243.024,Indian,trees
+Guava,Huber,A(W),2,1,4.361,0.441,4.347,-305.374,Indian,linear
+Guava,Huber,A(W)+variety,2,1,4.45,0.466,4.439,-318.224,Indian,linear
+Guava,Huber,SNV,2,1,4.568,0.255,4.567,-333.621,Indian,linear
+Guava,Kernel ridge rbf,A(W),2,1,4.239,0.378,4.238,-287.987,Indian,kernel
+Guava,Kernel ridge rbf,A(W)+variety,2,1,4.376,0.549,4.373,-308.639,Indian,kernel
+Guava,Kernel ridge rbf,SNV,2,1,3.03,0.206,2.903,-146.383,Indian,kernel
+Guava,Lasso,A(W),2,1,4.211,0.229,4.197,-283.28,Indian,linear
+Guava,Lasso,A(W)+variety,2,1,2.708,0.19,2.699,-116.705,Indian,linear
+Guava,Lasso,SNV,2,1,3.975,0.298,3.97,-252.704,Indian,linear
+Guava,Linear regression,A(W),2,1,3.661,0.139,3.658,-213.695,Indian,linear
+Guava,Linear regression,A(W)+variety,2,1,3.371,0.299,3.369,-181.738,Indian,linear
+Guava,Linear regression,SNV,2,1,3.641,0.044,3.625,-211.096,Indian,linear
+Guava,PCR,A(W),2,1,3.946,0.48,3.943,-250.625,Indian,latent
+Guava,PCR,A(W)+variety,2,1,3.661,0.487,3.656,-215.988,Indian,latent
+Guava,PCR,SNV,2,1,3.995,0.825,3.993,-261.618,Indian,latent
+Guava,PLS,A(W),2,1,3.327,0.523,3.324,-178.997,Indian,latent
+Guava,PLS,A(W)+variety,2,1,3.619,0.123,3.618,-208.748,Indian,latent
+Guava,PLS,SNV,2,1,4.125,0.851,4.124,-278.923,Indian,latent
+Guava,PLS,raw,2,1,4.25,1.183,4.247,-302.973,Indian,latent
+Guava,Random forest,A(W),2,1,3.831,0.247,3.829,-234.464,Indian,trees
+Guava,Random forest,A(W)+variety,2,1,3.453,0.16,3.445,-190.004,Indian,trees
+Guava,Random forest,SNV,2,1,4.048,0.138,4.037,-261.361,Indian,trees
+Guava,Ridge,A(W),2,1,3.753,0.06,3.751,-224.429,Indian,linear
+Guava,Ridge,A(W)+variety,2,1,3.715,0.272,3.713,-220.579,Indian,linear
+Guava,Ridge,SNV,2,1,4.011,0.223,4.01,-256.914,Indian,linear
+Guava,SVR linear,A(W),2,1,4.209,0.208,4.183,-282.912,Indian,SVM
+Guava,SVR linear,A(W)+variety,2,1,4.338,0.507,4.324,-302.803,Indian,SVM
+Guava,SVR linear,SNV,2,1,4.461,0.287,4.46,-318.356,Indian,SVM
+Guava,SVR rbf,A(W),2,1,4.464,0.339,4.446,-319.127,Indian,SVM
+Guava,SVR rbf,A(W)+variety,2,1,4.633,0.192,4.617,-342.853,Indian,SVM
+Guava,SVR rbf,SNV,2,1,4.416,0.375,4.408,-312.46,Indian,SVM
+Guava,fruit-type mean,-,2,1,4.924,0.041,4.918,-386.954,Indian,baseline
+Guava,k nearest neighbours,A(W),2,1,4.203,0.585,4.184,-285.312,Indian,neighbours
+Guava,k nearest neighbours,A(W)+variety,2,1,4.381,0.721,4.337,-311.629,Indian,neighbours
+Guava,k nearest neighbours,SNV,2,1,4.1,0.263,4.097,-268.651,Indian,neighbours
+Guava,variety mean,-,2,1,4.924,0.041,4.918,-386.954,Indian,baseline
+Guava,AUTO (spectra only),auto,122,40,1.68,0.055,1.309,-0.842,Red guava,auto
+Guava,AUTO (with variety),auto,122,40,1.302,0.053,1.064,-0.106,Red guava,auto
+Guava,Bayesian ridge,A(W),122,40,1.566,0.025,1.236,-0.598,Red guava,linear
+Guava,Bayesian ridge,A(W)+variety,122,40,1.272,0.038,1.036,-0.056,Red guava,linear
+Guava,Bayesian ridge,SNV,122,40,1.594,0.036,1.239,-0.658,Red guava,linear
+Guava,Decision tree,A(W),122,40,1.779,0.068,1.425,-1.065,Red guava,trees
+Guava,Decision tree,A(W)+variety,122,40,1.285,0.027,1.047,-0.077,Red guava,trees
+Guava,Decision tree,SNV,122,40,1.911,0.087,1.538,-1.383,Red guava,trees
+Guava,Elastic net,A(W),122,40,1.632,0.049,1.307,-0.738,Red guava,linear
+Guava,Elastic net,A(W)+variety,122,40,1.263,0.054,1.036,-0.041,Red guava,linear
+Guava,Elastic net,SNV,122,40,1.62,0.043,1.265,-0.712,Red guava,linear
+Guava,Extra trees,A(W),122,40,1.617,0.047,1.284,-0.705,Red guava,trees
+Guava,Extra trees,A(W)+variety,122,40,1.208,0.035,0.996,0.049,Red guava,trees
+Guava,Extra trees,SNV,122,40,1.614,0.051,1.271,-0.7,Red guava,trees
+Guava,Gaussian process,A(W),122,40,1.577,0.055,1.247,-0.623,Red guava,kernel
+Guava,Gaussian process,A(W)+variety,122,40,1.28,0.044,1.046,-0.069,Red guava,kernel
+Guava,Gaussian process,SNV,122,40,1.563,0.083,1.244,-0.595,Red guava,kernel
+Guava,Gradient boosting,A(W),122,40,1.651,0.034,1.304,-0.778,Red guava,trees
+Guava,Gradient boosting,A(W)+variety,122,40,1.236,0.013,1.015,0.005,Red guava,trees
+Guava,Gradient boosting,SNV,122,40,1.725,0.055,1.362,-0.942,Red guava,trees
+Guava,Hist gradient boosting,A(W),122,40,1.672,0.051,1.326,-0.825,Red guava,trees
+Guava,Hist gradient boosting,A(W)+variety,122,40,1.262,0.025,1.033,-0.038,Red guava,trees
+Guava,Hist gradient boosting,SNV,122,40,1.673,0.038,1.306,-0.826,Red guava,trees
+Guava,Huber,A(W),122,40,1.54,0.043,1.225,-0.547,Red guava,linear
+Guava,Huber,A(W)+variety,122,40,1.256,0.039,1.015,-0.03,Red guava,linear
+Guava,Huber,SNV,122,40,1.588,0.041,1.221,-0.645,Red guava,linear
+Guava,Kernel ridge rbf,A(W),122,40,1.658,0.038,1.297,-0.794,Red guava,kernel
+Guava,Kernel ridge rbf,A(W)+variety,122,40,1.35,0.019,1.078,-0.188,Red guava,kernel
+Guava,Kernel ridge rbf,SNV,122,40,1.62,0.051,1.267,-0.711,Red guava,kernel
+Guava,Lasso,A(W),122,40,1.619,0.045,1.29,-0.709,Red guava,linear
+Guava,Lasso,A(W)+variety,122,40,1.251,0.054,1.027,-0.022,Red guava,linear
+Guava,Lasso,SNV,122,40,1.619,0.047,1.262,-0.711,Red guava,linear
+Guava,Linear regression,A(W),122,40,1.632,0.045,1.284,-0.737,Red guava,linear
+Guava,Linear regression,A(W)+variety,122,40,1.386,0.037,1.111,-0.252,Red guava,linear
+Guava,Linear regression,SNV,122,40,1.676,0.072,1.294,-0.833,Red guava,linear
+Guava,PCR,A(W),122,40,1.597,0.034,1.277,-0.664,Red guava,latent
+Guava,PCR,A(W)+variety,122,40,1.294,0.034,1.057,-0.092,Red guava,latent
+Guava,PCR,SNV,122,40,1.644,0.022,1.284,-0.763,Red guava,latent
+Guava,PLS,A(W),122,40,1.619,0.066,1.282,-0.712,Red guava,latent
+Guava,PLS,A(W)+variety,122,40,1.303,0.042,1.068,-0.108,Red guava,latent
+Guava,PLS,SNV,122,40,1.63,0.036,1.261,-0.732,Red guava,latent
+Guava,PLS,raw,122,40,1.824,0.056,1.393,-1.171,Red guava,latent
+Guava,Random forest,A(W),122,40,1.585,0.04,1.247,-0.639,Red guava,trees
+Guava,Random forest,A(W)+variety,122,40,1.21,0.029,1.01,0.045,Red guava,trees
+Guava,Random forest,SNV,122,40,1.63,0.031,1.273,-0.733,Red guava,trees
+Guava,Ridge,A(W),122,40,1.607,0.047,1.28,-0.685,Red guava,linear
+Guava,Ridge,A(W)+variety,122,40,1.27,0.043,1.038,-0.052,Red guava,linear
+Guava,Ridge,SNV,122,40,1.602,0.035,1.254,-0.674,Red guava,linear
+Guava,SVR linear,A(W),122,40,1.532,0.047,1.244,-0.532,Red guava,SVM
+Guava,SVR linear,A(W)+variety,122,40,1.304,0.015,1.056,-0.109,Red guava,SVM
+Guava,SVR linear,SNV,122,40,1.618,0.097,1.26,-0.711,Red guava,SVM
+Guava,SVR rbf,A(W),122,40,1.615,0.034,1.29,-0.7,Red guava,SVM
+Guava,SVR rbf,A(W)+variety,122,40,1.294,0.046,1.051,-0.093,Red guava,SVM
+Guava,SVR rbf,SNV,122,40,1.659,0.084,1.312,-0.798,Red guava,SVM
+Guava,fruit-type mean,-,122,40,2.066,0.006,1.741,-1.783,Red guava,baseline
+Guava,k nearest neighbours,A(W),122,40,1.693,0.031,1.301,-0.868,Red guava,neighbours
+Guava,k nearest neighbours,A(W)+variety,122,40,1.312,0.068,1.084,-0.125,Red guava,neighbours
+Guava,k nearest neighbours,SNV,122,40,1.651,0.061,1.287,-0.779,Red guava,neighbours
+Guava,variety mean,-,122,40,1.285,0.018,1.058,-0.076,Red guava,baseline
+Guava,AUTO (spectra only),auto,5,2,1.92,0.17,1.79,-3.318,Thai guava,auto
+Guava,AUTO (with variety),auto,5,2,1.593,0.515,1.432,-2.162,Thai guava,auto
+Guava,Bayesian ridge,A(W),5,2,1.6,0.052,1.344,-1.983,Thai guava,linear
+Guava,Bayesian ridge,A(W)+variety,5,2,2.138,0.105,2.121,-4.335,Thai guava,linear
+Guava,Bayesian ridge,SNV,5,2,1.248,0.133,0.985,-0.829,Thai guava,linear
+Guava,Decision tree,A(W),5,2,2.259,0.206,1.834,-4.979,Thai guava,trees
+Guava,Decision tree,A(W)+variety,5,2,1.246,0.707,0.993,-1.197,Thai guava,trees
+Guava,Decision tree,SNV,5,2,2.445,0.41,2.192,-6.094,Thai guava,trees
+Guava,Elastic net,A(W),5,2,1.708,0.122,1.476,-2.411,Thai guava,linear
+Guava,Elastic net,A(W)+variety,5,2,1.936,0.348,1.887,-3.46,Thai guava,linear
+Guava,Elastic net,SNV,5,2,1.258,0.12,1.008,-0.855,Thai guava,linear
+Guava,Extra trees,A(W),5,2,1.965,0.098,1.774,-3.506,Thai guava,trees
+Guava,Extra trees,A(W)+variety,5,2,1.313,0.652,1.176,-1.339,Thai guava,trees
+Guava,Extra trees,SNV,5,2,2.151,0.16,1.982,-4.411,Thai guava,trees
+Guava,Gaussian process,A(W),5,2,1.713,0.072,1.676,-2.424,Thai guava,kernel
+Guava,Gaussian process,A(W)+variety,5,2,1.906,0.302,1.684,-3.301,Thai guava,kernel
+Guava,Gaussian process,SNV,5,2,1.933,0.049,1.805,-3.353,Thai guava,kernel
+Guava,Gradient boosting,A(W),5,2,1.881,0.129,1.625,-3.133,Thai guava,trees
+Guava,Gradient boosting,A(W)+variety,5,2,1.458,0.217,1.262,-1.512,Thai guava,trees
+Guava,Gradient boosting,SNV,5,2,2.687,0.454,2.417,-7.572,Thai guava,trees
+Guava,Hist gradient boosting,A(W),5,2,2.115,0.023,1.812,-4.214,Thai guava,trees
+Guava,Hist gradient boosting,A(W)+variety,5,2,1.352,0.142,1.2,-1.147,Thai guava,trees
+Guava,Hist gradient boosting,SNV,5,2,2.097,0.221,1.928,-4.16,Thai guava,trees
+Guava,Huber,A(W),5,2,1.507,0.106,1.258,-1.655,Thai guava,linear
+Guava,Huber,A(W)+variety,5,2,1.901,0.044,1.885,-3.209,Thai guava,linear
+Guava,Huber,SNV,5,2,1.244,0.152,1.029,-0.822,Thai guava,linear
+Guava,Kernel ridge rbf,A(W),5,2,1.617,0.101,1.404,-2.055,Thai guava,kernel
+Guava,Kernel ridge rbf,A(W)+variety,5,2,1.998,0.205,1.925,-3.685,Thai guava,kernel
+Guava,Kernel ridge rbf,SNV,5,2,1.424,0.128,1.207,-1.375,Thai guava,kernel
+Guava,Lasso,A(W),5,2,1.825,0.242,1.573,-2.925,Thai guava,linear
+Guava,Lasso,A(W)+variety,5,2,1.601,0.208,1.562,-2.018,Thai guava,linear
+Guava,Lasso,SNV,5,2,1.337,0.081,1.065,-1.088,Thai guava,linear
+Guava,Linear regression,A(W),5,2,1.773,0.116,1.408,-2.673,Thai guava,linear
+Guava,Linear regression,A(W)+variety,5,2,2.278,0.127,2.243,-5.055,Thai guava,linear
+Guava,Linear regression,SNV,5,2,1.642,0.224,1.302,-2.179,Thai guava,linear
+Guava,PCR,A(W),5,2,1.731,0.064,1.464,-2.493,Thai guava,latent
+Guava,PCR,A(W)+variety,5,2,2.205,0.331,2.119,-4.751,Thai guava,latent
+Guava,PCR,SNV,5,2,1.311,0.031,1.127,-1.004,Thai guava,latent
+Guava,PLS,A(W),5,2,1.645,0.154,1.452,-2.171,Thai guava,latent
+Guava,PLS,A(W)+variety,5,2,2.086,0.09,2.011,-4.076,Thai guava,latent
+Guava,PLS,SNV,5,2,1.114,0.297,0.956,-0.513,Thai guava,latent
+Guava,PLS,raw,5,2,1.629,0.166,1.429,-2.114,Thai guava,latent
+Guava,Random forest,A(W),5,2,1.827,0.165,1.59,-2.912,Thai guava,trees
+Guava,Random forest,A(W)+variety,5,2,1.639,0.499,1.45,-2.323,Thai guava,trees
+Guava,Random forest,SNV,5,2,2.009,0.244,1.851,-3.75,Thai guava,trees
+Guava,Ridge,A(W),5,2,1.683,0.121,1.448,-2.311,Thai guava,linear
+Guava,Ridge,A(W)+variety,5,2,2.086,0.108,2.073,-4.079,Thai guava,linear
+Guava,Ridge,SNV,5,2,1.245,0.123,0.987,-0.818,Thai guava,linear
+Guava,SVR linear,A(W),5,2,1.753,0.156,1.464,-2.598,Thai guava,SVM
+Guava,SVR linear,A(W)+variety,5,2,1.841,0.049,1.83,-2.949,Thai guava,SVM
+Guava,SVR linear,SNV,5,2,1.406,0.166,1.124,-1.323,Thai guava,SVM
+Guava,SVR rbf,A(W),5,2,1.761,0.145,1.55,-2.629,Thai guava,SVM
+Guava,SVR rbf,A(W)+variety,5,2,1.742,0.151,1.661,-2.552,Thai guava,SVM
+Guava,SVR rbf,SNV,5,2,1.541,0.276,1.367,-1.824,Thai guava,SVM
+Guava,fruit-type mean,-,5,2,3.17,0.016,3.027,-10.705,Thai guava,baseline
+Guava,k nearest neighbours,A(W),5,2,1.951,0.191,1.837,-3.463,Thai guava,neighbours
+Guava,k nearest neighbours,A(W)+variety,5,2,1.692,0.09,1.591,-2.343,Thai guava,neighbours
+Guava,k nearest neighbours,SNV,5,2,1.965,0.073,1.798,-3.503,Thai guava,neighbours
+Guava,variety mean,-,5,2,1.835,0.0,1.817,-2.922,Thai guava,baseline
+Guava,AUTO (spectra only),auto,162,58,2.02,0.066,1.581,-0.183,White guava,auto
+Guava,AUTO (with variety),auto,162,58,1.818,0.038,1.362,0.043,White guava,auto
+Guava,Bayesian ridge,A(W),162,58,2.144,0.076,1.591,-0.333,White guava,linear
+Guava,Bayesian ridge,A(W)+variety,162,58,1.852,0.017,1.403,0.007,White guava,linear
+Guava,Bayesian ridge,SNV,162,58,2.031,0.064,1.632,-0.195,White guava,linear
+Guava,Decision tree,A(W),162,58,2.209,0.048,1.728,-0.414,White guava,trees
+Guava,Decision tree,A(W)+variety,162,58,1.905,0.038,1.469,-0.051,White guava,trees
+Guava,Decision tree,SNV,162,58,2.25,0.087,1.777,-0.467,White guava,trees
+Guava,Elastic net,A(W),162,58,2.253,0.179,1.655,-0.477,White guava,linear
+Guava,Elastic net,A(W)+variety,162,58,1.846,0.005,1.395,0.013,White guava,linear
+Guava,Elastic net,SNV,162,58,2.038,0.043,1.648,-0.204,White guava,linear
+Guava,Extra trees,A(W),162,58,1.985,0.031,1.554,-0.141,White guava,trees
+Guava,Extra trees,A(W)+variety,162,58,1.777,0.01,1.325,0.085,White guava,trees
+Guava,Extra trees,SNV,162,58,2.022,0.059,1.634,-0.185,White guava,trees
+Guava,Gaussian process,A(W),162,58,1.929,0.069,1.493,-0.078,White guava,kernel
+Guava,Gaussian process,A(W)+variety,162,58,1.811,0.032,1.362,0.051,White guava,kernel
+Guava,Gaussian process,SNV,162,58,1.952,0.037,1.543,-0.104,White guava,kernel
+Guava,Gradient boosting,A(W),162,58,2.033,0.038,1.607,-0.197,White guava,trees
+Guava,Gradient boosting,A(W)+variety,162,58,1.843,0.008,1.422,0.016,White guava,trees
+Guava,Gradient boosting,SNV,162,58,2.089,0.072,1.685,-0.265,White guava,trees
+Guava,Hist gradient boosting,A(W),162,58,2.022,0.01,1.583,-0.184,White guava,trees
+Guava,Hist gradient boosting,A(W)+variety,162,58,1.85,0.013,1.398,0.009,White guava,trees
+Guava,Hist gradient boosting,SNV,162,58,1.98,0.058,1.551,-0.136,White guava,trees
+Guava,Huber,A(W),162,58,2.144,0.023,1.595,-0.331,White guava,linear
+Guava,Huber,A(W)+variety,162,58,1.904,0.024,1.42,-0.05,White guava,linear
+Guava,Huber,SNV,162,58,2.007,0.044,1.585,-0.167,White guava,linear
+Guava,Kernel ridge rbf,A(W),162,58,2.246,0.046,1.608,-0.461,White guava,kernel
+Guava,Kernel ridge rbf,A(W)+variety,162,58,2.13,0.032,1.463,-0.314,White guava,kernel
+Guava,Kernel ridge rbf,SNV,162,58,2.285,0.028,1.684,-0.512,White guava,kernel
+Guava,Lasso,A(W),162,58,2.249,0.173,1.672,-0.47,White guava,linear
+Guava,Lasso,A(W)+variety,162,58,1.841,0.006,1.39,0.018,White guava,linear
+Guava,Lasso,SNV,162,58,2.021,0.038,1.631,-0.184,White guava,linear
+Guava,Linear regression,A(W),162,58,2.251,0.246,1.606,-0.479,White guava,linear
+Guava,Linear regression,A(W)+variety,162,58,2.378,0.586,1.546,-0.703,White guava,linear
+Guava,Linear regression,SNV,162,58,2.124,0.136,1.668,-0.309,White guava,linear
+Guava,PCR,A(W),162,58,2.1,0.131,1.59,-0.281,White guava,latent
+Guava,PCR,A(W)+variety,162,58,1.845,0.018,1.419,0.014,White guava,latent
+Guava,PCR,SNV,162,58,2.065,0.02,1.667,-0.235,White guava,latent
+Guava,PLS,A(W),162,58,2.286,0.067,1.649,-0.513,White guava,latent
+Guava,PLS,A(W)+variety,162,58,1.841,0.038,1.411,0.018,White guava,latent
+Guava,PLS,SNV,162,58,2.075,0.06,1.674,-0.247,White guava,latent
+Guava,PLS,raw,162,58,1.989,0.055,1.579,-0.146,White guava,latent
+Guava,Random forest,A(W),162,58,2.005,0.039,1.58,-0.164,White guava,trees
+Guava,Random forest,A(W)+variety,162,58,1.796,0.027,1.352,0.066,White guava,trees
+Guava,Random forest,SNV,162,58,1.996,0.051,1.594,-0.154,White guava,trees
+Guava,Ridge,A(W),162,58,2.214,0.13,1.636,-0.423,White guava,linear
+Guava,Ridge,A(W)+variety,162,58,1.837,0.013,1.396,0.023,White guava,linear
+Guava,Ridge,SNV,162,58,2.035,0.039,1.645,-0.199,White guava,linear
+Guava,SVR linear,A(W),162,58,2.628,0.533,1.712,-1.055,White guava,SVM
+Guava,SVR linear,A(W)+variety,162,58,1.877,0.028,1.416,-0.02,White guava,SVM
+Guava,SVR linear,SNV,162,58,2.134,0.096,1.669,-0.32,White guava,SVM
+Guava,SVR rbf,A(W),162,58,1.972,0.103,1.527,-0.129,White guava,SVM
+Guava,SVR rbf,A(W)+variety,162,58,1.847,0.026,1.377,0.012,White guava,SVM
+Guava,SVR rbf,SNV,162,58,1.983,0.052,1.582,-0.139,White guava,SVM
+Guava,fruit-type mean,-,162,58,2.329,0.001,1.929,-0.571,White guava,baseline
+Guava,k nearest neighbours,A(W),162,58,2.017,0.046,1.571,-0.179,White guava,neighbours
+Guava,k nearest neighbours,A(W)+variety,162,58,1.763,0.063,1.292,0.099,White guava,neighbours
+Guava,k nearest neighbours,SNV,162,58,1.952,0.025,1.577,-0.104,White guava,neighbours
+Guava,variety mean,-,162,58,1.878,0.009,1.444,-0.021,White guava,baseline
+Mango,AUTO (spectra only),auto,54,27,3.31,0.216,2.792,-0.426,Neelam,auto
+Mango,AUTO (with variety),auto,54,27,3.031,0.203,2.33,-0.196,Neelam,auto
+Mango,Bayesian ridge,A(W),54,27,3.063,0.173,2.558,-0.22,Neelam,linear
+Mango,Bayesian ridge,A(W)+variety,54,27,2.878,0.163,2.215,-0.077,Neelam,linear
+Mango,Bayesian ridge,SNV,54,27,3.059,0.11,2.42,-0.216,Neelam,linear
+Mango,Decision tree,A(W),54,27,4.883,0.305,3.854,-2.103,Neelam,trees
+Mango,Decision tree,A(W)+variety,54,27,3.021,0.063,2.28,-0.185,Neelam,trees
+Mango,Decision tree,SNV,54,27,5.007,0.395,4.287,-2.267,Neelam,trees
+Mango,Elastic net,A(W),54,27,3.084,0.187,2.576,-0.237,Neelam,linear
+Mango,Elastic net,A(W)+variety,54,27,2.932,0.146,2.24,-0.117,Neelam,linear
+Mango,Elastic net,SNV,54,27,3.098,0.116,2.454,-0.247,Neelam,linear
+Mango,Extra trees,A(W),54,27,3.99,0.127,3.215,-1.068,Neelam,trees
+Mango,Extra trees,A(W)+variety,54,27,2.957,0.15,2.282,-0.137,Neelam,trees
+Mango,Extra trees,SNV,54,27,3.959,0.117,3.282,-1.035,Neelam,trees
+Mango,Gaussian process,A(W),54,27,3.124,0.187,2.659,-0.269,Neelam,kernel
+Mango,Gaussian process,A(W)+variety,54,27,2.957,0.215,2.275,-0.139,Neelam,kernel
+Mango,Gaussian process,SNV,54,27,3.07,0.119,2.467,-0.225,Neelam,kernel
+Mango,Gradient boosting,A(W),54,27,4.257,0.084,3.347,-1.353,Neelam,trees
+Mango,Gradient boosting,A(W)+variety,54,27,2.999,0.212,2.378,-0.171,Neelam,trees
+Mango,Gradient boosting,SNV,54,27,3.9,0.044,3.223,-0.974,Neelam,trees
+Mango,Hist gradient boosting,A(W),54,27,4.19,0.112,3.284,-1.279,Neelam,trees
+Mango,Hist gradient boosting,A(W)+variety,54,27,2.877,0.158,2.246,-0.077,Neelam,trees
+Mango,Hist gradient boosting,SNV,54,27,4.151,0.195,3.321,-1.24,Neelam,trees
+Mango,Huber,A(W),54,27,3.182,0.174,2.555,-0.316,Neelam,linear
+Mango,Huber,A(W)+variety,54,27,2.886,0.132,2.207,-0.083,Neelam,linear
+Mango,Huber,SNV,54,27,3.184,0.055,2.47,-0.316,Neelam,linear
+Mango,Kernel ridge rbf,A(W),54,27,3.12,0.179,2.662,-0.266,Neelam,kernel
+Mango,Kernel ridge rbf,A(W)+variety,54,27,2.96,0.236,2.33,-0.142,Neelam,kernel
+Mango,Kernel ridge rbf,SNV,54,27,3.134,0.13,2.548,-0.276,Neelam,kernel
+Mango,Lasso,A(W),54,27,3.083,0.187,2.534,-0.236,Neelam,linear
+Mango,Lasso,A(W)+variety,54,27,2.936,0.064,2.26,-0.119,Neelam,linear
+Mango,Lasso,SNV,54,27,3.203,0.164,2.519,-0.334,Neelam,linear
+Mango,Linear regression,A(W),54,27,3.268,0.245,2.664,-0.391,Neelam,linear
+Mango,Linear regression,A(W)+variety,54,27,3.104,0.221,2.386,-0.254,Neelam,linear
+Mango,Linear regression,SNV,54,27,3.28,0.185,2.588,-0.399,Neelam,linear
+Mango,PCR,A(W),54,27,3.036,0.213,2.564,-0.2,Neelam,latent
+Mango,PCR,A(W)+variety,54,27,3.027,0.217,2.325,-0.193,Neelam,latent
+Mango,PCR,SNV,54,27,3.036,0.113,2.416,-0.198,Neelam,latent
+Mango,PLS,A(W),54,27,3.057,0.035,2.572,-0.213,Neelam,latent
+Mango,PLS,A(W)+variety,54,27,2.959,0.192,2.298,-0.14,Neelam,latent
+Mango,PLS,SNV,54,27,3.056,0.085,2.413,-0.213,Neelam,latent
+Mango,PLS,raw,54,27,3.321,0.249,2.763,-0.437,Neelam,latent
+Mango,Random forest,A(W),54,27,4.08,0.097,3.267,-1.161,Neelam,trees
+Mango,Random forest,A(W)+variety,54,27,2.969,0.117,2.267,-0.145,Neelam,trees
+Mango,Random forest,SNV,54,27,4.1,0.082,3.401,-1.182,Neelam,trees
+Mango,Ridge,A(W),54,27,3.062,0.201,2.547,-0.22,Neelam,linear
+Mango,Ridge,A(W)+variety,54,27,2.87,0.137,2.217,-0.07,Neelam,linear
+Mango,Ridge,SNV,54,27,3.077,0.143,2.431,-0.231,Neelam,linear
+Mango,SVR linear,A(W),54,27,3.314,0.27,2.762,-0.432,Neelam,SVM
+Mango,SVR linear,A(W)+variety,54,27,2.921,0.039,2.176,-0.107,Neelam,SVM
+Mango,SVR linear,SNV,54,27,3.154,0.091,2.458,-0.291,Neelam,SVM
+Mango,SVR rbf,A(W),54,27,3.456,0.306,2.948,-0.558,Neelam,SVM
+Mango,SVR rbf,A(W)+variety,54,27,2.984,0.176,2.423,-0.159,Neelam,SVM
+Mango,SVR rbf,SNV,54,27,2.968,0.037,2.414,-0.143,Neelam,SVM
+Mango,fruit-type mean,-,54,27,5.565,0.021,5.093,-3.019,Neelam,baseline
+Mango,k nearest neighbours,A(W),54,27,4.336,0.225,3.368,-1.444,Neelam,neighbours
+Mango,k nearest neighbours,A(W)+variety,54,27,2.98,0.266,2.327,-0.158,Neelam,neighbours
+Mango,k nearest neighbours,SNV,54,27,4.355,0.105,3.541,-1.462,Neelam,neighbours
+Mango,variety mean,-,54,27,2.849,0.013,2.169,-0.053,Neelam,baseline
+Mango,AUTO (spectra only),auto,62,26,2.933,0.117,2.335,-0.713,Totapuri,auto
+Mango,AUTO (with variety),auto,62,26,2.312,0.142,1.84,-0.066,Totapuri,auto
+Mango,Bayesian ridge,A(W),62,26,2.73,0.102,2.185,-0.484,Totapuri,linear
+Mango,Bayesian ridge,A(W)+variety,62,26,2.229,0.045,1.703,0.011,Totapuri,linear
+Mango,Bayesian ridge,SNV,62,26,2.943,0.131,2.318,-0.725,Totapuri,linear
+Mango,Decision tree,A(W),62,26,4.076,0.458,3.076,-2.333,Totapuri,trees
+Mango,Decision tree,A(W)+variety,62,26,2.246,0.126,1.844,-0.006,Totapuri,trees
+Mango,Decision tree,SNV,62,26,4.727,0.427,3.776,-3.469,Totapuri,trees
+Mango,Elastic net,A(W),62,26,2.757,0.075,2.21,-0.512,Totapuri,linear
+Mango,Elastic net,A(W)+variety,62,26,2.214,0.075,1.721,0.024,Totapuri,linear
+Mango,Elastic net,SNV,62,26,3.053,0.121,2.404,-0.856,Totapuri,linear
+Mango,Extra trees,A(W),62,26,3.117,0.045,2.488,-0.933,Totapuri,trees
+Mango,Extra trees,A(W)+variety,62,26,2.171,0.082,1.743,0.062,Totapuri,trees
+Mango,Extra trees,SNV,62,26,3.516,0.085,2.769,-1.46,Totapuri,trees
+Mango,Gaussian process,A(W),62,26,2.688,0.06,2.165,-0.438,Totapuri,kernel
+Mango,Gaussian process,A(W)+variety,62,26,2.365,0.087,1.889,-0.114,Totapuri,kernel
+Mango,Gaussian process,SNV,62,26,2.83,0.092,2.223,-0.594,Totapuri,kernel
+Mango,Gradient boosting,A(W),62,26,3.167,0.021,2.573,-0.995,Totapuri,trees
+Mango,Gradient boosting,A(W)+variety,62,26,2.258,0.087,1.84,-0.015,Totapuri,trees
+Mango,Gradient boosting,SNV,62,26,3.633,0.13,2.925,-1.628,Totapuri,trees
+Mango,Hist gradient boosting,A(W),62,26,3.356,0.158,2.595,-1.244,Totapuri,trees
+Mango,Hist gradient boosting,A(W)+variety,62,26,2.203,0.158,1.772,0.031,Totapuri,trees
+Mango,Hist gradient boosting,SNV,62,26,3.627,0.247,2.968,-1.625,Totapuri,trees
+Mango,Huber,A(W),62,26,2.901,0.129,2.33,-0.677,Totapuri,linear
+Mango,Huber,A(W)+variety,62,26,2.131,0.049,1.648,0.096,Totapuri,linear
+Mango,Huber,SNV,62,26,3.086,0.133,2.397,-0.897,Totapuri,linear
+Mango,Kernel ridge rbf,A(W),62,26,2.761,0.122,2.179,-0.519,Totapuri,kernel
+Mango,Kernel ridge rbf,A(W)+variety,62,26,2.38,0.116,1.863,-0.129,Totapuri,kernel
+Mango,Kernel ridge rbf,SNV,62,26,2.683,0.144,2.122,-0.434,Totapuri,kernel
+Mango,Lasso,A(W),62,26,2.868,0.085,2.287,-0.637,Totapuri,linear
+Mango,Lasso,A(W)+variety,62,26,2.324,0.049,1.823,-0.075,Totapuri,linear
+Mango,Lasso,SNV,62,26,3.197,0.233,2.473,-1.041,Totapuri,linear
+Mango,Linear regression,A(W),62,26,2.903,0.22,2.32,-0.683,Totapuri,linear
+Mango,Linear regression,A(W)+variety,62,26,2.547,0.069,1.99,-0.291,Totapuri,linear
+Mango,Linear regression,SNV,62,26,3.014,0.191,2.352,-0.812,Totapuri,linear
+Mango,PCR,A(W),62,26,2.795,0.039,2.231,-0.554,Totapuri,latent
+Mango,PCR,A(W)+variety,62,26,2.338,0.036,1.817,-0.088,Totapuri,latent
+Mango,PCR,SNV,62,26,3.215,0.024,2.467,-1.056,Totapuri,latent
+Mango,PLS,A(W),62,26,2.824,0.025,2.284,-0.587,Totapuri,latent
+Mango,PLS,A(W)+variety,62,26,2.294,0.089,1.782,-0.048,Totapuri,latent
+Mango,PLS,SNV,62,26,3.097,0.118,2.467,-0.91,Totapuri,latent
+Mango,PLS,raw,62,26,2.754,0.077,2.192,-0.509,Totapuri,latent
+Mango,Random forest,A(W),62,26,3.19,0.101,2.597,-1.025,Totapuri,trees
+Mango,Random forest,A(W)+variety,62,26,2.15,0.025,1.761,0.08,Totapuri,trees
+Mango,Random forest,SNV,62,26,3.508,0.124,2.794,-1.45,Totapuri,trees
+Mango,Ridge,A(W),62,26,2.729,0.077,2.201,-0.482,Totapuri,linear
+Mango,Ridge,A(W)+variety,62,26,2.213,0.037,1.707,0.026,Totapuri,linear
+Mango,Ridge,SNV,62,26,3.015,0.169,2.37,-0.813,Totapuri,linear
+Mango,SVR linear,A(W),62,26,2.908,0.1,2.323,-0.683,Totapuri,SVM
+Mango,SVR linear,A(W)+variety,62,26,2.081,0.014,1.602,0.138,Totapuri,SVM
+Mango,SVR linear,SNV,62,26,3.032,0.185,2.34,-0.833,Totapuri,SVM
+Mango,SVR rbf,A(W),62,26,2.774,0.076,2.213,-0.532,Totapuri,SVM
+Mango,SVR rbf,A(W)+variety,62,26,2.321,0.15,1.862,-0.075,Totapuri,SVM
+Mango,SVR rbf,SNV,62,26,2.839,0.126,2.198,-0.605,Totapuri,SVM
+Mango,fruit-type mean,-,62,26,4.776,0.023,4.225,-3.538,Totapuri,baseline
+Mango,k nearest neighbours,A(W),62,26,3.433,0.078,2.693,-1.346,Totapuri,neighbours
+Mango,k nearest neighbours,A(W)+variety,62,26,2.658,0.068,2.132,-0.406,Totapuri,neighbours
+Mango,k nearest neighbours,SNV,62,26,4.106,0.145,3.236,-2.356,Totapuri,neighbours
+Mango,variety mean,-,62,26,2.371,0.079,1.898,-0.119,Totapuri,baseline
