@@ -1,0 +1,101 @@
+1. log raw vs A(W)
+inside one white session: max |centred log raw + centred A(W)| = 3.00e-15 (0 = the same up to sign)
+variety from the spectrum alone (logistic regression, 5 folds by fruit), % correct
+   Guava  log raw  83.8%
+   Guava  A(W)     83.8%
+   Mango  log raw  89.7%
+   Mango  A(W)     92.2%
+
+mango: variety vs device (scans)
+device     1   2
+variety         
+Neelam     6  48
+Totapuri  58   4
+device alone -> variety (d1 = Totapuri, d2 = Neelam): 91.4% correct
+log raw: correct by variety x device
+                 sum  size
+variety  device           
+Neelam   1         0     6
+         2        46    48
+Totapuri 1        57    58
+         2         1     4
+A(W): correct by variety x device
+                 sum  size
+variety  device           
+Neelam   1         4     6
+         2        44    48
+Totapuri 1        57    58
+         2         2     4
+
+2. every pair of files inside one variety on one device (distance = RMS of the 18 A(W), mAbs)
+big gap = 3+ Brix for guava, 5+ for mango; p from shuffling Brix between fruits
+    variety  device  files  fruits  pairs  mantel r  mantel p   AUC  big-gap pairs  % big-gap pairs closer than 2 sides  2 sides median (mAbs)  brix gap to nearest spectrum  brix gap to random fruit  % better than random  nn p  within-group CV R2
+     Neelam       2     48      24   1104    -0.004     0.952 0.498            206                                   28                    115                          2.74                      2.98                     8 0.260              -0.305
+  Red guava       1     79      40   3041     0.042     0.430 0.552            257                                   31                    106                          1.25                      1.41                    11 0.135              -0.175
+  Red guava       2     43      21    880     0.079     0.277 0.575            100                                   28                    113                          1.39                      1.54                    10 0.250              -0.023
+   Totapuri       1     58      24   1609     0.111     0.150 0.609            186                                   32                    116                          2.69                      2.58                    -4 0.670              -0.185
+White guava       1    116      58   6612     0.070     0.146 0.556           1606                                   25                    113                          1.81                      2.08                    13 0.055              -0.042
+White guava       2     46      23   1011     0.191     0.085 0.646            209                                   15                    122                          1.49                      1.99                    25 0.015              -0.049
+
+median distance (mAbs): 2 sides of one fruit, then different fruits by Brix gap (bins in the figure)
+    variety  device  same fruit  bin 1  bin 2  bin 3  bin 4     r
+  Red guava       1         106    120    120    125    133  0.04
+White guava       1         113    145    145    148    154  0.07
+   Totapuri       1         116    121    123    133    164  0.11
+     Neelam       2         115    150    165    167    145 -0.00
+
+3. side 1 minus side 2 of the same fruit on the same device: spectrum difference vs Brix difference
+fruits  pairs  mean |dBrix|  max |dBrix|  best band  r at best band  95% of chance (max over 18 bands)     p  CV R2 of Ridge on dA (0 = predict no difference)
+ Guava    140          0.65          4.8        760           0.129                              0.249 0.601                                            -0.005
+ Mango     53          1.12          9.5        560           0.404                              0.414 0.062                                            -0.079
+   All    193          0.78          9.5        560           0.174                              0.202 0.133                                            -0.006
+2 sides with almost the same Brix (|dBrix| < 0.2, 47 pairs): median 113 mAbs apart
+2 sides 2+ Brix apart (10 pairs): median 131 mAbs apart
+
+4a. extra trees on A(W) + variety: mean |SHAP| per input (Brix moved per prediction), test folds, 3 repeats
+Guava: all variety inputs together 1.92, all 18 bands together 0.93 (share of the variety 67%)
+Mango: all variety inputs together 4.51, all 18 bands together 1.44 (share of the variety 76%)
+
+4b. extra trees on the 18 A(W) inside one variety on one device: real vs shuffled Brix (30 shuffles)
+Neelam d2 (24 fruits): CV R2 -0.20; total over 18 bands: real 1.519, chance median 1.749, chance 95% 1.921; bands above chance: none
+Red guava d1 (40 fruits): CV R2 -0.03; total over 18 bands: real 0.786, chance median 0.780, chance 95% 0.878; bands above chance: 410, 705
+Red guava d2 (21 fruits): CV R2 -0.59; total over 18 bands: real 1.025, chance median 0.869, chance 95% 0.977; bands above chance: 410, 705
+Totapuri d1 (24 fruits): CV R2 -0.05; total over 18 bands: real 1.606, chance median 1.471, chance 95% 1.699; bands above chance: 860
+White guava d1 (58 fruits): CV R2 0.04; total over 18 bands: real 1.279, chance median 1.114, chance 95% 1.227; bands above chance: 410, 645
+White guava d2 (23 fruits): CV R2 0.06; total over 18 bands: real 1.237, chance median 1.266, chance 95% 1.485; bands above chance: 645, 730
+
+4c. extra trees on A(W), one model per fruit, NO variety: which wavelengths does it use?
+
+Guava: RMSE 1.84; share of the prediction spread that is just the variety (eta^2): 40%
+   inside Red guava    r(pred, brix) = 0.24
+   inside White guava  r(pred, brix) = 0.27
+fruit  nm  mean |SHAP|  % of total  direction r
+Guava 705        0.430      22.398        0.912
+Guava 760        0.237      12.345        0.966
+Guava 730        0.207      10.762        0.959
+Guava 645        0.170       8.834        0.787
+Guava 560        0.136       7.103        0.804
+Guava 680        0.122       6.379        0.847
+Guava 410        0.106       5.504        0.924
+Guava 585        0.099       5.179        0.716
+
+Mango: RMSE 3.51; share of the prediction spread that is just the variety (eta^2): 58%
+   inside Neelam       r(pred, brix) = 0.16
+   inside Totapuri     r(pred, brix) = 0.35
+fruit  nm  mean |SHAP|  % of total  direction r
+Mango 900        0.760      15.131       -0.939
+Mango 510        0.742      14.779        0.927
+Mango 460        0.547      10.888        0.716
+Mango 560        0.531      10.579        0.929
+Mango 485        0.444       8.846        0.960
+Mango 535        0.409       8.149        0.840
+Mango 585        0.345       6.863        0.849
+Mango 940        0.251       4.992        0.102
+
+top bands: difference between the two main varieties (in SDs) and r with Brix inside each variety
+  Guava 705 nm: Red guava - White guava = -1.45 SD | r with Brix inside Red guava +0.29, inside White guava +0.09
+  Guava 760 nm: Red guava - White guava = -0.98 SD | r with Brix inside Red guava +0.10, inside White guava +0.23
+  Guava 730 nm: Red guava - White guava = -0.75 SD | r with Brix inside Red guava +0.13, inside White guava +0.23
+  Mango 900 nm: Neelam - Totapuri = -0.72 SD | r with Brix inside Neelam -0.23, inside Totapuri -0.19
+  Mango 510 nm: Neelam - Totapuri = +1.35 SD | r with Brix inside Neelam +0.09, inside Totapuri -0.11
+  Mango 460 nm: Neelam - Totapuri = +1.28 SD | r with Brix inside Neelam +0.04, inside Totapuri +0.08

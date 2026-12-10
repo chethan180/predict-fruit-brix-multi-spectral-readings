@@ -1,0 +1,7 @@
+variety,device,files,fruits,pairs,mantel r,mantel p,AUC,big-gap pairs,% big-gap pairs closer than 2 sides,2 sides median (mAbs),brix gap to nearest spectrum,brix gap to random fruit,% better than random,nn p,within-group CV R2
+Neelam,2,48,24,1104,-0.004,0.952,0.498,206,28,115,2.74,2.98,8,0.26,-0.305
+Red guava,1,79,40,3041,0.042,0.43,0.552,257,31,106,1.25,1.41,11,0.135,-0.175
+Red guava,2,43,21,880,0.079,0.277,0.575,100,28,113,1.39,1.54,10,0.25,-0.023
+Totapuri,1,58,24,1609,0.111,0.15,0.609,186,32,116,2.69,2.58,-4,0.67,-0.185
+White guava,1,116,58,6612,0.07,0.146,0.556,1606,25,113,1.81,2.08,13,0.055,-0.042
+White guava,2,46,23,1011,0.191,0.085,0.646,209,15,122,1.49,1.99,25,0.015,-0.049

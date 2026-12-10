@@ -1,0 +1,4 @@
+fruits,pairs,mean |dBrix|,max |dBrix|,best band,r at best band,95% of chance (max over 18 bands),p,CV R2 of Ridge on dA (0 = predict no difference)
+Guava,140,0.65,4.8,760,0.129,0.249,0.601,-0.005
+Mango,53,1.12,9.5,560,0.404,0.414,0.062,-0.079
+All,193,0.78,9.5,560,0.174,0.202,0.133,-0.006
