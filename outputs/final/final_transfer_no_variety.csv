@@ -1,0 +1,73 @@
+scope,test,model,input,device correction,RMSE,fruit avg RMSE,R2 vs fruit avg,overall avg RMSE,R2 vs overall avg,variety avg RMSE,R2 vs variety avg
+both fruits,5-fold CV,Extra trees,A(W),none,2.46,3.356,0.463,5.537,0.803,1.998,-0.516
+both fruits,5-fold CV,Extra trees,log raw,none,2.214,3.356,0.565,5.537,0.84,1.998,-0.228
+both fruits,5-fold CV,Extra trees,A(W),PDS,2.288,3.356,0.535,5.537,0.829,1.998,-0.311
+both fruits,5-fold CV,Extra trees,log raw,PDS,2.251,3.356,0.55,5.537,0.835,1.998,-0.269
+both fruits,5-fold CV,Extra trees,A(W),DS,2.338,3.356,0.515,5.537,0.822,1.998,-0.369
+both fruits,5-fold CV,Extra trees,log raw,DS,2.312,3.356,0.526,5.537,0.826,1.998,-0.339
+both fruits,5-fold CV,Ridge,A(W),none,2.266,3.356,0.544,5.537,0.832,1.998,-0.287
+both fruits,5-fold CV,Ridge,log raw,none,2.216,3.356,0.564,5.537,0.84,1.998,-0.229
+both fruits,5-fold CV,Ridge,A(W),PDS,2.561,3.356,0.418,5.537,0.786,1.998,-0.643
+both fruits,5-fold CV,Ridge,log raw,PDS,2.653,3.356,0.375,5.537,0.77,1.998,-0.763
+both fruits,5-fold CV,Ridge,A(W),DS,2.591,3.356,0.404,5.537,0.781,1.998,-0.682
+both fruits,5-fold CV,Ridge,log raw,DS,2.69,3.356,0.358,5.537,0.764,1.998,-0.813
+both fruits,new day,Extra trees,A(W),none,4.107,4.081,-0.013,6.057,0.54,2.065,-2.956
+both fruits,new day,Extra trees,log raw,none,3.074,4.081,0.433,6.057,0.742,2.065,-1.217
+both fruits,new day,Extra trees,A(W),PDS,3.531,4.081,0.251,6.057,0.66,2.065,-1.925
+both fruits,new day,Extra trees,log raw,PDS,3.475,4.081,0.275,6.057,0.671,2.065,-1.833
+both fruits,new day,Extra trees,A(W),DS,3.166,4.081,0.398,6.057,0.727,2.065,-1.351
+both fruits,new day,Extra trees,log raw,DS,3.141,4.081,0.408,6.057,0.731,2.065,-1.314
+both fruits,new day,Ridge,A(W),none,2.415,4.081,0.65,6.057,0.841,2.065,-0.369
+both fruits,new day,Ridge,log raw,none,2.299,4.081,0.683,6.057,0.856,2.065,-0.24
+both fruits,new day,Ridge,A(W),PDS,3.028,4.081,0.45,6.057,0.75,2.065,-1.15
+both fruits,new day,Ridge,log raw,PDS,3.198,4.081,0.386,6.057,0.721,2.065,-1.399
+both fruits,new day,Ridge,A(W),DS,3.145,4.081,0.406,6.057,0.73,2.065,-1.32
+both fruits,new day,Ridge,log raw,DS,3.207,4.081,0.382,6.057,0.72,2.065,-1.413
+guava model,5-fold CV,Extra trees,A(W),none,1.857,2.269,0.33,3.595,0.733,1.697,-0.197
+guava model,5-fold CV,Extra trees,log raw,none,1.845,2.269,0.339,3.595,0.737,1.697,-0.182
+guava model,5-fold CV,Extra trees,A(W),PDS,1.829,2.269,0.35,3.595,0.741,1.697,-0.162
+guava model,5-fold CV,Extra trees,log raw,PDS,1.828,2.269,0.351,3.595,0.742,1.697,-0.16
+guava model,5-fold CV,Extra trees,A(W),DS,1.839,2.269,0.343,3.595,0.738,1.697,-0.174
+guava model,5-fold CV,Extra trees,log raw,DS,1.836,2.269,0.345,3.595,0.739,1.697,-0.17
+guava model,5-fold CV,Ridge,A(W),none,1.957,2.269,0.256,3.595,0.704,1.697,-0.33
+guava model,5-fold CV,Ridge,log raw,none,1.896,2.269,0.301,3.595,0.722,1.697,-0.249
+guava model,5-fold CV,Ridge,A(W),PDS,2.151,2.269,0.101,3.595,0.642,1.697,-0.606
+guava model,5-fold CV,Ridge,log raw,PDS,2.217,2.269,0.045,3.595,0.62,1.697,-0.707
+guava model,5-fold CV,Ridge,A(W),DS,2.223,2.269,0.04,3.595,0.618,1.697,-0.716
+guava model,5-fold CV,Ridge,log raw,DS,2.31,2.269,-0.037,3.595,0.587,1.697,-0.853
+guava model,new day,Extra trees,A(W),none,1.919,2.309,0.31,3.965,0.766,1.772,-0.173
+guava model,new day,Extra trees,log raw,none,1.956,2.309,0.282,3.965,0.757,1.772,-0.219
+guava model,new day,Extra trees,A(W),PDS,1.904,2.309,0.32,3.965,0.769,1.772,-0.155
+guava model,new day,Extra trees,log raw,PDS,1.883,2.309,0.335,3.965,0.774,1.772,-0.13
+guava model,new day,Extra trees,A(W),DS,1.888,2.309,0.331,3.965,0.773,1.772,-0.136
+guava model,new day,Extra trees,log raw,DS,1.889,2.309,0.331,3.965,0.773,1.772,-0.136
+guava model,new day,Ridge,A(W),none,2.01,2.309,0.242,3.965,0.743,1.772,-0.287
+guava model,new day,Ridge,log raw,none,1.888,2.309,0.331,3.965,0.773,1.772,-0.136
+guava model,new day,Ridge,A(W),PDS,2.19,2.309,0.101,3.965,0.695,1.772,-0.528
+guava model,new day,Ridge,log raw,PDS,2.265,2.309,0.038,3.965,0.674,1.772,-0.635
+guava model,new day,Ridge,A(W),DS,2.388,2.309,-0.069,3.965,0.637,1.772,-0.816
+guava model,new day,Ridge,log raw,DS,2.514,2.309,-0.186,3.965,0.598,1.772,-1.014
+mango model,5-fold CV,Extra trees,A(W),none,3.549,5.158,0.527,8.67,0.832,2.604,-0.856
+mango model,5-fold CV,Extra trees,log raw,none,2.941,5.158,0.675,8.67,0.885,2.604,-0.275
+mango model,5-fold CV,Extra trees,A(W),PDS,3.157,5.158,0.625,8.67,0.867,2.604,-0.47
+mango model,5-fold CV,Extra trees,log raw,PDS,3.065,5.158,0.647,8.67,0.875,2.604,-0.385
+mango model,5-fold CV,Extra trees,A(W),DS,3.269,5.158,0.598,8.67,0.858,2.604,-0.576
+mango model,5-fold CV,Extra trees,log raw,DS,3.209,5.158,0.613,8.67,0.863,2.604,-0.518
+mango model,5-fold CV,Ridge,A(W),none,2.897,5.158,0.685,8.67,0.888,2.604,-0.238
+mango model,5-fold CV,Ridge,log raw,none,2.862,5.158,0.692,8.67,0.891,2.604,-0.208
+mango model,5-fold CV,Ridge,A(W),PDS,3.367,5.158,0.574,8.67,0.849,2.604,-0.672
+mango model,5-fold CV,Ridge,log raw,PDS,3.507,5.158,0.538,8.67,0.836,2.604,-0.814
+mango model,5-fold CV,Ridge,A(W),DS,3.332,5.158,0.583,8.67,0.852,2.604,-0.637
+mango model,5-fold CV,Ridge,log raw,DS,3.455,5.158,0.551,8.67,0.841,2.604,-0.76
+mango model,new day,Extra trees,A(W),none,7.067,6.713,-0.108,9.45,0.441,2.661,-6.05
+mango model,new day,Extra trees,log raw,none,4.854,6.713,0.477,9.45,0.736,2.661,-2.327
+mango model,new day,Extra trees,A(W),PDS,5.887,6.713,0.231,9.45,0.612,2.661,-3.893
+mango model,new day,Extra trees,log raw,PDS,5.786,6.713,0.257,9.45,0.625,2.661,-3.726
+mango model,new day,Extra trees,A(W),DS,5.121,6.713,0.418,9.45,0.706,2.661,-2.703
+mango model,new day,Extra trees,log raw,DS,5.066,6.713,0.431,9.45,0.713,2.661,-2.623
+mango model,new day,Ridge,A(W),none,3.215,6.713,0.771,9.45,0.884,2.661,-0.459
+mango model,new day,Ridge,log raw,none,3.098,6.713,0.787,9.45,0.893,2.661,-0.355
+mango model,new day,Ridge,A(W),PDS,4.487,6.713,0.553,9.45,0.775,2.661,-1.842
+mango model,new day,Ridge,log raw,PDS,4.797,6.713,0.489,9.45,0.742,2.661,-2.249
+mango model,new day,Ridge,A(W),DS,4.517,6.713,0.547,9.45,0.772,2.661,-1.88
+mango model,new day,Ridge,log raw,DS,4.498,6.713,0.551,9.45,0.773,2.661,-1.856

@@ -97,3 +97,12 @@ class DeviceInput(BaseEstimator, TransformerMixin):
         if self.mode == "per wavelength":
             out = np.column_stack([out, X[:, :N_WAVE] * dev2[:, None]])
         return out
+
+
+def transfer_step(name, default):
+    # the device step of a pipeline and the settings the inner CV tries for it
+    if name == "none":
+        return DeviceInput("none"), {}
+    if name == "PDS":
+        return PDSTransfer(default=default), {"pdstransfer__window": [1, 2], "pdstransfer__alpha": [0.01, 0.1, 1]}
+    return PDSTransfer(window=17, default=default), {"pdstransfer__alpha": [0.1, 1, 10]}
