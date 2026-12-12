@@ -1,0 +1,82 @@
+group,model,input,scope,RMSE,MAE,R2 (test mean),R2 vs overall avg,R2 vs fruit avg,RMSE new day,R2 vs overall avg new day,R2 vs fruit avg new day
+Baseline (no spectrum),overall mean,single,Both fruits,5.537,4.163,-0.002,0.0,-1.722,6.057,0.0,-1.203
+Baseline (no spectrum),overall mean,single,Guava,3.595,2.992,-1.522,0.0,-1.51,3.965,0.0,-1.948
+Baseline (no spectrum),overall mean,single,Mango,8.67,7.1,-1.856,0.0,-1.825,9.45,0.0,-0.981
+Baseline (no spectrum),fruit-type mean,-,Both fruits,3.356,2.671,0.632,0.633,0.0,4.081,0.546,0.0
+Baseline (no spectrum),fruit-type mean,-,Guava,2.269,1.89,-0.005,0.602,0.0,2.309,0.661,0.0
+Baseline (no spectrum),fruit-type mean,-,Mango,5.158,4.629,-0.011,0.646,0.0,6.713,0.495,0.0
+Baseline (no spectrum),variety mean,-,Both fruits,1.998,1.515,0.869,0.87,0.646,2.065,0.884,0.744
+Baseline (no spectrum),variety mean,-,Guava,1.697,1.313,0.438,0.777,0.441,1.772,0.8,0.411
+Baseline (no spectrum),variety mean,-,Mango,2.604,2.024,0.742,0.91,0.745,2.661,0.921,0.843
+"Per fruit, no variety",PLS,A(W),Both fruits,2.326,1.764,0.823,0.824,0.52,2.388,0.845,0.658
+"Per fruit, no variety",PLS,A(W),Guava,2.033,1.503,0.193,0.68,0.197,2.063,0.729,0.202
+"Per fruit, no variety",PLS,A(W),Mango,2.935,2.418,0.673,0.885,0.676,3.055,0.896,0.793
+"Per fruit, no variety",PCR,A(W),Both fruits,2.249,1.733,0.835,0.835,0.551,2.363,0.848,0.665
+"Per fruit, no variety",PCR,A(W),Guava,1.92,1.473,0.279,0.715,0.284,2.01,0.743,0.243
+"Per fruit, no variety",PCR,A(W),Mango,2.91,2.386,0.678,0.887,0.682,3.075,0.894,0.79
+"Per fruit, no variety",Ridge,A(W),Both fruits,2.284,1.745,0.829,0.83,0.537,2.367,0.847,0.664
+"Per fruit, no variety",Ridge,A(W),Guava,1.989,1.498,0.226,0.694,0.231,1.98,0.751,0.265
+"Per fruit, no variety",Ridge,A(W),Mango,2.889,2.362,0.682,0.889,0.686,3.135,0.89,0.782
+"Per fruit, no variety",Lasso,A(W),Both fruits,2.334,1.777,0.822,0.822,0.516,2.455,0.836,0.638
+"Per fruit, no variety",Lasso,A(W),Guava,2.025,1.527,0.199,0.683,0.204,2.004,0.744,0.247
+"Per fruit, no variety",Lasso,A(W),Mango,2.97,2.402,0.664,0.883,0.668,3.328,0.876,0.754
+"Per fruit, no variety",k nearest neighbours,A(W),Both fruits,2.628,1.916,0.774,0.775,0.387,3.991,0.566,0.044
+"Per fruit, no variety",k nearest neighbours,A(W),Guava,1.912,1.48,0.286,0.717,0.29,1.951,0.758,0.286
+"Per fruit, no variety",k nearest neighbours,A(W),Mango,3.881,3.007,0.427,0.8,0.434,6.806,0.481,-0.028
+"Per fruit, no variety",SVR rbf,A(W),Both fruits,2.288,1.764,0.829,0.829,0.535,3.026,0.75,0.45
+"Per fruit, no variety",SVR rbf,A(W),Guava,1.858,1.448,0.326,0.733,0.33,1.865,0.779,0.348
+"Per fruit, no variety",SVR rbf,A(W),Mango,3.112,2.555,0.631,0.871,0.636,4.838,0.738,0.481
+"Per fruit, no variety",Gaussian process,A(W),Both fruits,2.177,1.69,0.845,0.845,0.579,3.233,0.715,0.372
+"Per fruit, no variety",Gaussian process,A(W),Guava,1.808,1.41,0.362,0.747,0.365,1.858,0.78,0.352
+"Per fruit, no variety",Gaussian process,A(W),Mango,2.9,2.395,0.68,0.888,0.684,5.293,0.686,0.378
+"Per fruit, no variety",Random forest,A(W),Both fruits,2.495,1.87,0.796,0.797,0.447,4.157,0.529,-0.037
+"Per fruit, no variety",Random forest,A(W),Guava,1.858,1.456,0.327,0.733,0.33,1.926,0.764,0.304
+"Per fruit, no variety",Random forest,A(W),Mango,3.632,2.909,0.499,0.825,0.504,7.164,0.425,-0.139
+"Per fruit, no variety",Extra trees,A(W),Both fruits,2.467,1.852,0.801,0.802,0.46,4.109,0.54,-0.014
+"Per fruit, no variety",Extra trees,A(W),Guava,1.867,1.464,0.32,0.73,0.323,1.937,0.761,0.296
+"Per fruit, no variety",Extra trees,A(W),Mango,3.551,2.827,0.521,0.832,0.526,7.059,0.442,-0.106
+"Per fruit, no variety",Gradient boosting,A(W),Both fruits,2.553,1.906,0.787,0.787,0.421,4.047,0.554,0.017
+"Per fruit, no variety",Gradient boosting,A(W),Guava,1.901,1.496,0.295,0.72,0.298,1.961,0.755,0.279
+"Per fruit, no variety",Gradient boosting,A(W),Mango,3.714,2.934,0.476,0.816,0.481,6.915,0.464,-0.061
+"Per fruit, no variety",AUTO no variety,A(W),Both fruits,2.253,1.734,0.834,0.834,0.549,2.367,0.847,0.664
+"Per fruit, no variety",AUTO no variety,A(W),Guava,1.87,1.446,0.317,0.73,0.321,1.871,0.777,0.343
+"Per fruit, no variety",AUTO no variety,A(W),Mango,3.005,2.459,0.657,0.88,0.661,3.297,0.878,0.759
+"Per fruit, + variety",PLS,A(W)+variety,Both fruits,1.986,1.501,0.871,0.871,0.65,2.078,0.882,0.741
+"Per fruit, + variety",PLS,A(W)+variety,Guava,1.663,1.293,0.46,0.786,0.463,1.687,0.819,0.466
+"Per fruit, + variety",PLS,A(W)+variety,Mango,2.625,2.023,0.738,0.908,0.741,2.83,0.91,0.822
+"Per fruit, + variety",PCR,A(W)+variety,Both fruits,2.009,1.511,0.868,0.868,0.642,2.096,0.88,0.736
+"Per fruit, + variety",PCR,A(W)+variety,Guava,1.666,1.295,0.458,0.785,0.461,1.708,0.814,0.453
+"Per fruit, + variety",PCR,A(W)+variety,Mango,2.682,2.053,0.726,0.904,0.73,2.845,0.909,0.82
+"Per fruit, + variety",Ridge,A(W)+variety,Both fruits,1.946,1.465,0.876,0.876,0.664,2.066,0.884,0.744
+"Per fruit, + variety",Ridge,A(W)+variety,Guava,1.651,1.273,0.468,0.789,0.471,1.696,0.817,0.46
+"Per fruit, + variety",Ridge,A(W)+variety,Mango,2.54,1.944,0.755,0.914,0.758,2.785,0.913,0.828
+"Per fruit, + variety",Lasso,A(W)+variety,Both fruits,1.963,1.471,0.874,0.874,0.658,2.111,0.879,0.732
+"Per fruit, + variety",Lasso,A(W)+variety,Guava,1.625,1.25,0.485,0.796,0.487,1.656,0.826,0.486
+"Per fruit, + variety",Lasso,A(W)+variety,Mango,2.627,2.026,0.738,0.908,0.741,2.96,0.902,0.806
+"Per fruit, + variety",k nearest neighbours,A(W)+variety,Both fruits,2.036,1.513,0.864,0.865,0.632,2.686,0.803,0.567
+"Per fruit, + variety",k nearest neighbours,A(W)+variety,Guava,1.623,1.231,0.485,0.796,0.488,1.697,0.817,0.46
+"Per fruit, + variety",k nearest neighbours,A(W)+variety,Mango,2.813,2.222,0.699,0.895,0.703,4.254,0.797,0.598
+"Per fruit, + variety",SVR rbf,A(W)+variety,Both fruits,2.003,1.511,0.869,0.869,0.644,2.616,0.813,0.589
+"Per fruit, + variety",SVR rbf,A(W)+variety,Guava,1.674,1.267,0.453,0.783,0.456,1.712,0.814,0.45
+"Per fruit, + variety",SVR rbf,A(W)+variety,Mango,2.652,2.123,0.732,0.906,0.736,4.083,0.813,0.63
+"Per fruit, + variety",Gaussian process,A(W)+variety,Both fruits,1.989,1.488,0.871,0.871,0.649,2.452,0.836,0.639
+"Per fruit, + variety",Gaussian process,A(W)+variety,Guava,1.647,1.257,0.47,0.79,0.473,1.726,0.81,0.441
+"Per fruit, + variety",Gaussian process,A(W)+variety,Mango,2.659,2.069,0.731,0.906,0.734,3.691,0.847,0.698
+"Per fruit, + variety",Random forest,A(W)+variety,Both fruits,1.918,1.445,0.88,0.88,0.673,2.022,0.889,0.755
+"Per fruit, + variety",Random forest,A(W)+variety,Guava,1.591,1.224,0.506,0.804,0.508,1.684,0.82,0.468
+"Per fruit, + variety",Random forest,A(W)+variety,Mango,2.562,1.999,0.751,0.913,0.753,2.689,0.919,0.84
+"Per fruit, + variety",Extra trees,A(W)+variety,Both fruits,1.91,1.432,0.881,0.881,0.676,2.146,0.874,0.723
+"Per fruit, + variety",Extra trees,A(W)+variety,Guava,1.569,1.206,0.519,0.809,0.522,1.68,0.82,0.47
+"Per fruit, + variety",Extra trees,A(W)+variety,Mango,2.572,1.999,0.748,0.912,0.751,3.013,0.898,0.799
+"Per fruit, + variety",Gradient boosting,A(W)+variety,Both fruits,1.967,1.497,0.873,0.874,0.656,2.214,0.866,0.706
+"Per fruit, + variety",Gradient boosting,A(W)+variety,Guava,1.631,1.263,0.481,0.794,0.484,1.702,0.816,0.457
+"Per fruit, + variety",Gradient boosting,A(W)+variety,Mango,2.628,2.084,0.737,0.908,0.74,3.152,0.889,0.78
+"Per fruit, + variety",AUTO + variety,A(W)+variety,Both fruits,2.005,1.503,0.869,0.869,0.643,2.444,0.837,0.641
+"Per fruit, + variety",AUTO + variety,A(W)+variety,Guava,1.637,1.253,0.477,0.793,0.479,1.753,0.804,0.423
+"Per fruit, + variety",AUTO + variety,A(W)+variety,Mango,2.715,2.13,0.719,0.902,0.723,3.641,0.852,0.706
+"Single model, no input",AUTO no variety,single,Both fruits,3.278,2.433,0.649,0.65,0.046,5.419,0.2,-0.763
+"Single model, no input",AUTO no variety,single,Guava,2.88,2.09,-0.623,0.358,-0.611,3.616,0.168,-1.453
+"Single model, no input",AUTO no variety,single,Mango,4.1,3.295,0.36,0.776,0.368,8.379,0.214,-0.558
+"Single model, no input",two-stage (logistic + PLS),single,Both fruits,2.917,2.036,0.722,0.723,0.245,3.188,0.723,0.39
+"Single model, no input",two-stage (logistic + PLS),single,Guava,2.626,1.77,-0.347,0.466,-0.34,2.456,0.616,-0.132
+"Single model, no input",two-stage (logistic + PLS),single,Mango,3.54,2.703,0.522,0.833,0.529,4.529,0.77,0.545

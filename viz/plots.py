@@ -145,3 +145,51 @@ def plot_predictions(P):
     fig.tight_layout()
     fig.savefig(OUT + "/week2/figures/actual_vs_pred.png", dpi=150)
     plt.close(fig)
+
+
+def residual_boxes(ax, F, col, order, title, fruit_col):
+    data = []
+    for k in order:
+        data.append(F.loc[F[col] == k, "res"].values)
+    grey = "#666666"
+    ax.boxplot(data, widths=0.6, showfliers=False, medianprops={"color": "#191919"}, boxprops={"color": grey},
+               whiskerprops={"color": grey}, capprops={"color": grey})
+    rng = np.random.default_rng(0)
+    for i in range(len(order)):
+        for f in ["Guava", "Mango"]:
+            r = F.loc[(F[col] == order[i]) & (F["fruit_type"] == f), "res"].values
+            ax.scatter(rng.normal(i + 1, 0.06, len(r)), r, s=5, color=fruit_col[f], alpha=0.5, edgecolors="none")
+    ax.set_xticks(range(1, len(order) + 1))
+    ax.set_xticklabels(order, rotation=40, ha="right")
+    ax.axhline(0, color="#191919", lw=0.8)
+    ax.set(title=title, ylabel="predicted - measured")
+
+
+def plot_diagnostics(F, path):
+    # final model, mean prediction of the 3 repeats: actual vs predicted and the residuals
+    ink = "#191919"
+    fruit_col = {"Guava": "#257de0", "Mango": "#f47230"}
+    style = {"font.size": 8, "axes.edgecolor": ink, "axes.labelcolor": ink, "xtick.color": ink,
+             "ytick.color": ink, "axes.spines.top": False, "axes.spines.right": False}
+    with plt.rc_context(style):
+        fig, ax = plt.subplots(1, 4, figsize=(13, 3.1), gridspec_kw={"width_ratios": [1, 1.1, 1.5, 1]})
+        for f in ["Guava", "Mango"]:
+            q = F[F["fruit_type"] == f]
+            ax[0].scatter(q["brix"], q["pred"], s=10, color=fruit_col[f], alpha=0.75, label=f, edgecolors="none")
+            ax[3].scatter(q["brix"], q["res"], s=10, color=fruit_col[f], alpha=0.75, label=f, edgecolors="none")
+        lim = [4, 32]
+        ax[0].plot(lim, lim, "--", color=ink, lw=1)
+        ax[0].set(xlim=lim, ylim=lim, xlabel="measured Brix", ylabel="predicted Brix", title="(a) actual vs predicted")
+        ax[0].legend(frameon=False, loc="upper left")
+        varieties = ["Red guava", "White guava", "Thai guava", "Indian", "Neelam", "Totapuri"]
+        residual_boxes(ax[1], F, "variety", varieties, "(b) residual by variety", fruit_col)
+        sessions = sorted(F["session"].unique())
+        residual_boxes(ax[2], F, "session", sessions, "(c) residual by white-reference date / device", fruit_col)
+        ax[3].axhline(0, color=ink, lw=0.8)
+        ax[3].set(xlabel="measured Brix", ylabel="predicted - measured", title="(d) residual vs measured Brix")
+        for a in ax:
+            a.grid(axis="y", color="#d9d9d9", lw=0.6)
+            a.set_axisbelow(True)
+        fig.tight_layout()
+        fig.savefig(path, dpi=200)
+        plt.close(fig)

@@ -1,0 +1,145 @@
+model,input,variety,fruits,scans,RMSE,MAE,R2 inside variety,uncertain
+fruit-type mean,-,Indian,1,2,4.924,4.918,-386.954,True
+fruit-type mean,-,Neelam,27,54,5.565,5.093,-3.019,False
+fruit-type mean,-,Red guava,40,122,2.066,1.741,-1.783,False
+fruit-type mean,-,Thai guava,2,5,3.17,3.027,-10.705,True
+fruit-type mean,-,Totapuri,26,62,4.776,4.225,-3.538,False
+fruit-type mean,-,White guava,58,162,2.329,1.929,-0.571,False
+variety mean,-,Indian,1,2,4.924,4.918,-386.954,True
+variety mean,-,Neelam,27,54,2.849,2.169,-0.053,False
+variety mean,-,Red guava,40,122,1.285,1.058,-0.076,False
+variety mean,-,Thai guava,2,5,1.835,1.817,-2.922,True
+variety mean,-,Totapuri,26,62,2.371,1.898,-0.119,False
+variety mean,-,White guava,58,162,1.878,1.444,-0.021,False
+PLS,A(W),Indian,1,2,3.327,3.324,-178.997,True
+PLS,A(W),Neelam,27,54,3.057,2.572,-0.213,False
+PLS,A(W),Red guava,40,122,1.619,1.282,-0.712,False
+PLS,A(W),Thai guava,2,5,1.645,1.452,-2.171,True
+PLS,A(W),Totapuri,26,62,2.824,2.284,-0.587,False
+PLS,A(W),White guava,58,162,2.286,1.649,-0.513,False
+PCR,A(W),Indian,1,2,3.946,3.943,-250.625,True
+PCR,A(W),Neelam,27,54,3.036,2.564,-0.2,False
+PCR,A(W),Red guava,40,122,1.597,1.277,-0.664,False
+PCR,A(W),Thai guava,2,5,1.731,1.464,-2.493,True
+PCR,A(W),Totapuri,26,62,2.795,2.231,-0.554,False
+PCR,A(W),White guava,58,162,2.1,1.59,-0.281,False
+Ridge,A(W),Indian,1,2,3.753,3.751,-224.429,True
+Ridge,A(W),Neelam,27,54,3.062,2.547,-0.22,False
+Ridge,A(W),Red guava,40,122,1.607,1.28,-0.685,False
+Ridge,A(W),Thai guava,2,5,1.683,1.448,-2.311,True
+Ridge,A(W),Totapuri,26,62,2.729,2.201,-0.482,False
+Ridge,A(W),White guava,58,162,2.214,1.636,-0.423,False
+Lasso,A(W),Indian,1,2,4.211,4.197,-283.28,True
+Lasso,A(W),Neelam,27,54,3.083,2.534,-0.236,False
+Lasso,A(W),Red guava,40,122,1.619,1.29,-0.709,False
+Lasso,A(W),Thai guava,2,5,1.825,1.573,-2.925,True
+Lasso,A(W),Totapuri,26,62,2.868,2.287,-0.637,False
+Lasso,A(W),White guava,58,162,2.249,1.672,-0.47,False
+k nearest neighbours,A(W),Indian,1,2,4.203,4.184,-285.312,True
+k nearest neighbours,A(W),Neelam,27,54,4.336,3.368,-1.444,False
+k nearest neighbours,A(W),Red guava,40,122,1.693,1.301,-0.868,False
+k nearest neighbours,A(W),Thai guava,2,5,1.951,1.837,-3.463,True
+k nearest neighbours,A(W),Totapuri,26,62,3.433,2.693,-1.346,False
+k nearest neighbours,A(W),White guava,58,162,2.017,1.571,-0.179,False
+SVR rbf,A(W),Indian,1,2,4.464,4.446,-319.127,True
+SVR rbf,A(W),Neelam,27,54,3.456,2.948,-0.558,False
+SVR rbf,A(W),Red guava,40,122,1.615,1.29,-0.7,False
+SVR rbf,A(W),Thai guava,2,5,1.761,1.55,-2.629,True
+SVR rbf,A(W),Totapuri,26,62,2.774,2.213,-0.532,False
+SVR rbf,A(W),White guava,58,162,1.972,1.527,-0.129,False
+Gaussian process,A(W),Indian,1,2,3.899,3.895,-243.509,True
+Gaussian process,A(W),Neelam,27,54,3.124,2.659,-0.269,False
+Gaussian process,A(W),Red guava,40,122,1.577,1.247,-0.623,False
+Gaussian process,A(W),Thai guava,2,5,1.713,1.676,-2.424,True
+Gaussian process,A(W),Totapuri,26,62,2.688,2.165,-0.438,False
+Gaussian process,A(W),White guava,58,162,1.929,1.493,-0.078,False
+Random forest,A(W),Indian,1,2,3.831,3.829,-234.464,True
+Random forest,A(W),Neelam,27,54,4.08,3.267,-1.161,False
+Random forest,A(W),Red guava,40,122,1.585,1.247,-0.639,False
+Random forest,A(W),Thai guava,2,5,1.827,1.59,-2.912,True
+Random forest,A(W),Totapuri,26,62,3.19,2.597,-1.025,False
+Random forest,A(W),White guava,58,162,2.005,1.58,-0.164,False
+Extra trees,A(W),Indian,1,2,4.317,4.309,-297.677,True
+Extra trees,A(W),Neelam,27,54,3.99,3.215,-1.068,False
+Extra trees,A(W),Red guava,40,122,1.617,1.284,-0.705,False
+Extra trees,A(W),Thai guava,2,5,1.965,1.774,-3.506,True
+Extra trees,A(W),Totapuri,26,62,3.117,2.488,-0.933,False
+Extra trees,A(W),White guava,58,162,1.985,1.554,-0.141,False
+Gradient boosting,A(W),Indian,1,2,3.947,3.93,-251.557,True
+Gradient boosting,A(W),Neelam,27,54,4.257,3.347,-1.353,False
+Gradient boosting,A(W),Red guava,40,122,1.651,1.304,-0.778,False
+Gradient boosting,A(W),Thai guava,2,5,1.881,1.625,-3.133,True
+Gradient boosting,A(W),Totapuri,26,62,3.167,2.573,-0.995,False
+Gradient boosting,A(W),White guava,58,162,2.033,1.607,-0.197,False
+AUTO no variety,A(W),Indian,1,2,4.281,4.278,-292.664,True
+AUTO no variety,A(W),Neelam,27,54,3.159,2.669,-0.297,False
+AUTO no variety,A(W),Red guava,40,122,1.629,1.29,-0.731,False
+AUTO no variety,A(W),Thai guava,2,5,1.769,1.61,-2.752,True
+AUTO no variety,A(W),Totapuri,26,62,2.864,2.276,-0.632,False
+AUTO no variety,A(W),White guava,58,162,1.987,1.523,-0.147,False
+PLS,A(W)+variety,Indian,1,2,3.619,3.618,-208.748,True
+PLS,A(W)+variety,Neelam,27,54,2.959,2.298,-0.14,False
+PLS,A(W)+variety,Red guava,40,122,1.303,1.068,-0.108,False
+PLS,A(W)+variety,Thai guava,2,5,2.086,2.011,-4.076,True
+PLS,A(W)+variety,Totapuri,26,62,2.294,1.782,-0.048,False
+PLS,A(W)+variety,White guava,58,162,1.841,1.411,0.018,False
+PCR,A(W)+variety,Indian,1,2,3.661,3.656,-215.988,True
+PCR,A(W)+variety,Neelam,27,54,3.027,2.325,-0.193,False
+PCR,A(W)+variety,Red guava,40,122,1.294,1.057,-0.092,False
+PCR,A(W)+variety,Thai guava,2,5,2.205,2.119,-4.751,True
+PCR,A(W)+variety,Totapuri,26,62,2.338,1.817,-0.088,False
+PCR,A(W)+variety,White guava,58,162,1.845,1.419,0.014,False
+Ridge,A(W)+variety,Indian,1,2,3.715,3.713,-220.579,True
+Ridge,A(W)+variety,Neelam,27,54,2.87,2.217,-0.07,False
+Ridge,A(W)+variety,Red guava,40,122,1.27,1.038,-0.052,False
+Ridge,A(W)+variety,Thai guava,2,5,2.086,2.073,-4.079,True
+Ridge,A(W)+variety,Totapuri,26,62,2.213,1.707,0.026,False
+Ridge,A(W)+variety,White guava,58,162,1.837,1.396,0.023,False
+Lasso,A(W)+variety,Indian,1,2,2.708,2.699,-116.705,True
+Lasso,A(W)+variety,Neelam,27,54,2.936,2.26,-0.119,False
+Lasso,A(W)+variety,Red guava,40,122,1.251,1.027,-0.022,False
+Lasso,A(W)+variety,Thai guava,2,5,1.601,1.562,-2.018,True
+Lasso,A(W)+variety,Totapuri,26,62,2.324,1.823,-0.075,False
+Lasso,A(W)+variety,White guava,58,162,1.841,1.39,0.018,False
+k nearest neighbours,A(W)+variety,Indian,1,2,4.381,4.337,-311.629,True
+k nearest neighbours,A(W)+variety,Neelam,27,54,2.98,2.327,-0.158,False
+k nearest neighbours,A(W)+variety,Red guava,40,122,1.312,1.084,-0.125,False
+k nearest neighbours,A(W)+variety,Thai guava,2,5,1.692,1.591,-2.343,True
+k nearest neighbours,A(W)+variety,Totapuri,26,62,2.658,2.132,-0.406,False
+k nearest neighbours,A(W)+variety,White guava,58,162,1.763,1.292,0.099,False
+SVR rbf,A(W)+variety,Indian,1,2,4.633,4.617,-342.853,True
+SVR rbf,A(W)+variety,Neelam,27,54,2.984,2.423,-0.159,False
+SVR rbf,A(W)+variety,Red guava,40,122,1.294,1.051,-0.093,False
+SVR rbf,A(W)+variety,Thai guava,2,5,1.742,1.661,-2.552,True
+SVR rbf,A(W)+variety,Totapuri,26,62,2.321,1.862,-0.075,False
+SVR rbf,A(W)+variety,White guava,58,162,1.847,1.377,0.012,False
+Gaussian process,A(W)+variety,Indian,1,2,4.467,4.465,-319.188,True
+Gaussian process,A(W)+variety,Neelam,27,54,2.957,2.275,-0.139,False
+Gaussian process,A(W)+variety,Red guava,40,122,1.28,1.046,-0.069,False
+Gaussian process,A(W)+variety,Thai guava,2,5,1.906,1.684,-3.301,True
+Gaussian process,A(W)+variety,Totapuri,26,62,2.365,1.889,-0.114,False
+Gaussian process,A(W)+variety,White guava,58,162,1.811,1.362,0.051,False
+Random forest,A(W)+variety,Indian,1,2,3.452,3.445,-189.995,True
+Random forest,A(W)+variety,Neelam,27,54,2.972,2.268,-0.148,False
+Random forest,A(W)+variety,Red guava,40,122,1.232,1.024,0.008,False
+Random forest,A(W)+variety,Thai guava,2,5,1.35,1.201,-1.365,True
+Random forest,A(W)+variety,Totapuri,26,62,2.14,1.766,0.089,False
+Random forest,A(W)+variety,White guava,58,162,1.786,1.348,0.076,False
+Extra trees,A(W)+variety,Indian,1,2,3.074,3.061,-150.365,True
+Extra trees,A(W)+variety,Neelam,27,54,2.959,2.278,-0.139,False
+Extra trees,A(W)+variety,Red guava,40,122,1.207,1.008,0.05,False
+Extra trees,A(W)+variety,Thai guava,2,5,1.614,1.427,-2.124,True
+Extra trees,A(W)+variety,Totapuri,26,62,2.178,1.755,0.056,False
+Extra trees,A(W)+variety,White guava,58,162,1.768,1.325,0.094,False
+Gradient boosting,A(W)+variety,Indian,1,2,3.463,3.448,-192.123,True
+Gradient boosting,A(W)+variety,Neelam,27,54,2.997,2.378,-0.17,False
+Gradient boosting,A(W)+variety,Red guava,40,122,1.244,1.017,-0.01,False
+Gradient boosting,A(W)+variety,Thai guava,2,5,1.466,1.268,-1.537,True
+Gradient boosting,A(W)+variety,Totapuri,26,62,2.252,1.828,-0.01,False
+Gradient boosting,A(W)+variety,White guava,58,162,1.842,1.422,0.017,False
+AUTO + variety,A(W)+variety,Indian,1,2,3.183,3.175,-162.596,True
+AUTO + variety,A(W)+variety,Neelam,27,54,3.082,2.438,-0.236,False
+AUTO + variety,A(W)+variety,Red guava,40,122,1.289,1.058,-0.085,False
+AUTO + variety,A(W)+variety,Thai guava,2,5,1.666,1.513,-2.555,True
+AUTO + variety,A(W)+variety,Totapuri,26,62,2.347,1.863,-0.098,False
+AUTO + variety,A(W)+variety,White guava,58,162,1.827,1.367,0.033,False

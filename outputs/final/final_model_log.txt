@@ -1,0 +1,156 @@
+running 5 folds x 3 ...
+running new day ...
+
+== RMSE / MAE / R2; R2 vs a reference = 1 - (RMSE / reference RMSE)^2; new day = leave one date out
+
+-- Both fruits
+                 group                      model        input  RMSE   MAE  R2 (test mean)  R2 vs overall avg  R2 vs fruit avg  RMSE new day  R2 vs overall avg new day  R2 vs fruit avg new day
+Baseline (no spectrum)               overall mean       single 5.537 4.163          -0.002              0.000           -1.722         6.057                      0.000                   -1.203
+Baseline (no spectrum)            fruit-type mean            - 3.356 2.671           0.632              0.633            0.000         4.081                      0.546                    0.000
+Baseline (no spectrum)               variety mean            - 1.998 1.515           0.869              0.870            0.646         2.065                      0.884                    0.744
+ Per fruit, no variety                        PLS         A(W) 2.326 1.764           0.823              0.824            0.520         2.388                      0.845                    0.658
+ Per fruit, no variety                        PCR         A(W) 2.249 1.733           0.835              0.835            0.551         2.363                      0.848                    0.665
+ Per fruit, no variety                      Ridge         A(W) 2.284 1.745           0.829              0.830            0.537         2.367                      0.847                    0.664
+ Per fruit, no variety                      Lasso         A(W) 2.334 1.777           0.822              0.822            0.516         2.455                      0.836                    0.638
+ Per fruit, no variety       k nearest neighbours         A(W) 2.628 1.916           0.774              0.775            0.387         3.991                      0.566                    0.044
+ Per fruit, no variety                    SVR rbf         A(W) 2.288 1.764           0.829              0.829            0.535         3.026                      0.750                    0.450
+ Per fruit, no variety           Gaussian process         A(W) 2.177 1.690           0.845              0.845            0.579         3.233                      0.715                    0.372
+ Per fruit, no variety              Random forest         A(W) 2.495 1.870           0.796              0.797            0.447         4.157                      0.529                   -0.037
+ Per fruit, no variety                Extra trees         A(W) 2.467 1.852           0.801              0.802            0.460         4.109                      0.540                   -0.014
+ Per fruit, no variety          Gradient boosting         A(W) 2.553 1.906           0.787              0.787            0.421         4.047                      0.554                    0.017
+ Per fruit, no variety            AUTO no variety         A(W) 2.253 1.734           0.834              0.834            0.549         2.367                      0.847                    0.664
+  Per fruit, + variety                        PLS A(W)+variety 1.986 1.501           0.871              0.871            0.650         2.078                      0.882                    0.741
+  Per fruit, + variety                        PCR A(W)+variety 2.009 1.511           0.868              0.868            0.642         2.096                      0.880                    0.736
+  Per fruit, + variety                      Ridge A(W)+variety 1.946 1.465           0.876              0.876            0.664         2.066                      0.884                    0.744
+  Per fruit, + variety                      Lasso A(W)+variety 1.963 1.471           0.874              0.874            0.658         2.111                      0.879                    0.732
+  Per fruit, + variety       k nearest neighbours A(W)+variety 2.036 1.513           0.864              0.865            0.632         2.686                      0.803                    0.567
+  Per fruit, + variety                    SVR rbf A(W)+variety 2.003 1.511           0.869              0.869            0.644         2.616                      0.813                    0.589
+  Per fruit, + variety           Gaussian process A(W)+variety 1.989 1.488           0.871              0.871            0.649         2.452                      0.836                    0.639
+  Per fruit, + variety              Random forest A(W)+variety 1.918 1.445           0.880              0.880            0.673         2.022                      0.889                    0.755
+  Per fruit, + variety                Extra trees A(W)+variety 1.910 1.432           0.881              0.881            0.676         2.146                      0.874                    0.723
+  Per fruit, + variety          Gradient boosting A(W)+variety 1.967 1.497           0.873              0.874            0.656         2.214                      0.866                    0.706
+  Per fruit, + variety             AUTO + variety A(W)+variety 2.005 1.503           0.869              0.869            0.643         2.444                      0.837                    0.641
+Single model, no input            AUTO no variety       single 3.278 2.433           0.649              0.650            0.046         5.419                      0.200                   -0.763
+Single model, no input two-stage (logistic + PLS)       single 2.917 2.036           0.722              0.723            0.245         3.188                      0.723                    0.390
+
+-- Guava
+                 group                      model        input  RMSE   MAE  R2 (test mean)  R2 vs overall avg  R2 vs fruit avg  RMSE new day  R2 vs overall avg new day  R2 vs fruit avg new day
+Baseline (no spectrum)               overall mean       single 3.595 2.992          -1.522              0.000           -1.510         3.965                      0.000                   -1.948
+Baseline (no spectrum)            fruit-type mean            - 2.269 1.890          -0.005              0.602            0.000         2.309                      0.661                    0.000
+Baseline (no spectrum)               variety mean            - 1.697 1.313           0.438              0.777            0.441         1.772                      0.800                    0.411
+ Per fruit, no variety                        PLS         A(W) 2.033 1.503           0.193              0.680            0.197         2.063                      0.729                    0.202
+ Per fruit, no variety                        PCR         A(W) 1.920 1.473           0.279              0.715            0.284         2.010                      0.743                    0.243
+ Per fruit, no variety                      Ridge         A(W) 1.989 1.498           0.226              0.694            0.231         1.980                      0.751                    0.265
+ Per fruit, no variety                      Lasso         A(W) 2.025 1.527           0.199              0.683            0.204         2.004                      0.744                    0.247
+ Per fruit, no variety       k nearest neighbours         A(W) 1.912 1.480           0.286              0.717            0.290         1.951                      0.758                    0.286
+ Per fruit, no variety                    SVR rbf         A(W) 1.858 1.448           0.326              0.733            0.330         1.865                      0.779                    0.348
+ Per fruit, no variety           Gaussian process         A(W) 1.808 1.410           0.362              0.747            0.365         1.858                      0.780                    0.352
+ Per fruit, no variety              Random forest         A(W) 1.858 1.456           0.327              0.733            0.330         1.926                      0.764                    0.304
+ Per fruit, no variety                Extra trees         A(W) 1.867 1.464           0.320              0.730            0.323         1.937                      0.761                    0.296
+ Per fruit, no variety          Gradient boosting         A(W) 1.901 1.496           0.295              0.720            0.298         1.961                      0.755                    0.279
+ Per fruit, no variety            AUTO no variety         A(W) 1.870 1.446           0.317              0.730            0.321         1.871                      0.777                    0.343
+  Per fruit, + variety                        PLS A(W)+variety 1.663 1.293           0.460              0.786            0.463         1.687                      0.819                    0.466
+  Per fruit, + variety                        PCR A(W)+variety 1.666 1.295           0.458              0.785            0.461         1.708                      0.814                    0.453
+  Per fruit, + variety                      Ridge A(W)+variety 1.651 1.273           0.468              0.789            0.471         1.696                      0.817                    0.460
+  Per fruit, + variety                      Lasso A(W)+variety 1.625 1.250           0.485              0.796            0.487         1.656                      0.826                    0.486
+  Per fruit, + variety       k nearest neighbours A(W)+variety 1.623 1.231           0.485              0.796            0.488         1.697                      0.817                    0.460
+  Per fruit, + variety                    SVR rbf A(W)+variety 1.674 1.267           0.453              0.783            0.456         1.712                      0.814                    0.450
+  Per fruit, + variety           Gaussian process A(W)+variety 1.647 1.257           0.470              0.790            0.473         1.726                      0.810                    0.441
+  Per fruit, + variety              Random forest A(W)+variety 1.591 1.224           0.506              0.804            0.508         1.684                      0.820                    0.468
+  Per fruit, + variety                Extra trees A(W)+variety 1.569 1.206           0.519              0.809            0.522         1.680                      0.820                    0.470
+  Per fruit, + variety          Gradient boosting A(W)+variety 1.631 1.263           0.481              0.794            0.484         1.702                      0.816                    0.457
+  Per fruit, + variety             AUTO + variety A(W)+variety 1.637 1.253           0.477              0.793            0.479         1.753                      0.804                    0.423
+Single model, no input            AUTO no variety       single 2.880 2.090          -0.623              0.358           -0.611         3.616                      0.168                   -1.453
+Single model, no input two-stage (logistic + PLS)       single 2.626 1.770          -0.347              0.466           -0.340         2.456                      0.616                   -0.132
+
+-- Mango
+                 group                      model        input  RMSE   MAE  R2 (test mean)  R2 vs overall avg  R2 vs fruit avg  RMSE new day  R2 vs overall avg new day  R2 vs fruit avg new day
+Baseline (no spectrum)               overall mean       single 8.670 7.100          -1.856              0.000           -1.825         9.450                      0.000                   -0.981
+Baseline (no spectrum)            fruit-type mean            - 5.158 4.629          -0.011              0.646            0.000         6.713                      0.495                    0.000
+Baseline (no spectrum)               variety mean            - 2.604 2.024           0.742              0.910            0.745         2.661                      0.921                    0.843
+ Per fruit, no variety                        PLS         A(W) 2.935 2.418           0.673              0.885            0.676         3.055                      0.896                    0.793
+ Per fruit, no variety                        PCR         A(W) 2.910 2.386           0.678              0.887            0.682         3.075                      0.894                    0.790
+ Per fruit, no variety                      Ridge         A(W) 2.889 2.362           0.682              0.889            0.686         3.135                      0.890                    0.782
+ Per fruit, no variety                      Lasso         A(W) 2.970 2.402           0.664              0.883            0.668         3.328                      0.876                    0.754
+ Per fruit, no variety       k nearest neighbours         A(W) 3.881 3.007           0.427              0.800            0.434         6.806                      0.481                   -0.028
+ Per fruit, no variety                    SVR rbf         A(W) 3.112 2.555           0.631              0.871            0.636         4.838                      0.738                    0.481
+ Per fruit, no variety           Gaussian process         A(W) 2.900 2.395           0.680              0.888            0.684         5.293                      0.686                    0.378
+ Per fruit, no variety              Random forest         A(W) 3.632 2.909           0.499              0.825            0.504         7.164                      0.425                   -0.139
+ Per fruit, no variety                Extra trees         A(W) 3.551 2.827           0.521              0.832            0.526         7.059                      0.442                   -0.106
+ Per fruit, no variety          Gradient boosting         A(W) 3.714 2.934           0.476              0.816            0.481         6.915                      0.464                   -0.061
+ Per fruit, no variety            AUTO no variety         A(W) 3.005 2.459           0.657              0.880            0.661         3.297                      0.878                    0.759
+  Per fruit, + variety                        PLS A(W)+variety 2.625 2.023           0.738              0.908            0.741         2.830                      0.910                    0.822
+  Per fruit, + variety                        PCR A(W)+variety 2.682 2.053           0.726              0.904            0.730         2.845                      0.909                    0.820
+  Per fruit, + variety                      Ridge A(W)+variety 2.540 1.944           0.755              0.914            0.758         2.785                      0.913                    0.828
+  Per fruit, + variety                      Lasso A(W)+variety 2.627 2.026           0.738              0.908            0.741         2.960                      0.902                    0.806
+  Per fruit, + variety       k nearest neighbours A(W)+variety 2.813 2.222           0.699              0.895            0.703         4.254                      0.797                    0.598
+  Per fruit, + variety                    SVR rbf A(W)+variety 2.652 2.123           0.732              0.906            0.736         4.083                      0.813                    0.630
+  Per fruit, + variety           Gaussian process A(W)+variety 2.659 2.069           0.731              0.906            0.734         3.691                      0.847                    0.698
+  Per fruit, + variety              Random forest A(W)+variety 2.562 1.999           0.751              0.913            0.753         2.689                      0.919                    0.840
+  Per fruit, + variety                Extra trees A(W)+variety 2.572 1.999           0.748              0.912            0.751         3.013                      0.898                    0.799
+  Per fruit, + variety          Gradient boosting A(W)+variety 2.628 2.084           0.737              0.908            0.740         3.152                      0.889                    0.780
+  Per fruit, + variety             AUTO + variety A(W)+variety 2.715 2.130           0.719              0.902            0.723         3.641                      0.852                    0.706
+Single model, no input            AUTO no variety       single 4.100 3.295           0.360              0.776            0.368         8.379                      0.214                   -0.558
+Single model, no input two-stage (logistic + PLS)       single 3.540 2.703           0.522              0.833            0.529         4.529                      0.770                    0.545
+
+== per variety (R2 inside the variety; fewer than 10 fruits = uncertain)
+          model        input     variety  fruits  scans  RMSE   MAE  R2 inside variety  uncertain
+ AUTO + variety A(W)+variety      Indian       1      2 3.183 3.175           -162.596       True
+AUTO no variety         A(W)      Indian       1      2 4.281 4.278           -292.664       True
+            PLS         A(W)      Indian       1      2 3.327 3.324           -178.997       True
+            PLS A(W)+variety      Indian       1      2 3.619 3.618           -208.748       True
+          Ridge         A(W)      Indian       1      2 3.753 3.751           -224.429       True
+          Ridge A(W)+variety      Indian       1      2 3.715 3.713           -220.579       True
+   variety mean            -      Indian       1      2 4.924 4.918           -386.954       True
+ AUTO + variety A(W)+variety      Neelam      27     54 3.082 2.438             -0.236      False
+AUTO no variety         A(W)      Neelam      27     54 3.159 2.669             -0.297      False
+            PLS         A(W)      Neelam      27     54 3.057 2.572             -0.213      False
+            PLS A(W)+variety      Neelam      27     54 2.959 2.298             -0.140      False
+          Ridge         A(W)      Neelam      27     54 3.062 2.547             -0.220      False
+          Ridge A(W)+variety      Neelam      27     54 2.870 2.217             -0.070      False
+   variety mean            -      Neelam      27     54 2.849 2.169             -0.053      False
+ AUTO + variety A(W)+variety   Red guava      40    122 1.289 1.058             -0.085      False
+AUTO no variety         A(W)   Red guava      40    122 1.629 1.290             -0.731      False
+            PLS         A(W)   Red guava      40    122 1.619 1.282             -0.712      False
+            PLS A(W)+variety   Red guava      40    122 1.303 1.068             -0.108      False
+          Ridge         A(W)   Red guava      40    122 1.607 1.280             -0.685      False
+          Ridge A(W)+variety   Red guava      40    122 1.270 1.038             -0.052      False
+   variety mean            -   Red guava      40    122 1.285 1.058             -0.076      False
+ AUTO + variety A(W)+variety  Thai guava       2      5 1.666 1.513             -2.555       True
+AUTO no variety         A(W)  Thai guava       2      5 1.769 1.610             -2.752       True
+            PLS         A(W)  Thai guava       2      5 1.645 1.452             -2.171       True
+            PLS A(W)+variety  Thai guava       2      5 2.086 2.011             -4.076       True
+          Ridge         A(W)  Thai guava       2      5 1.683 1.448             -2.311       True
+          Ridge A(W)+variety  Thai guava       2      5 2.086 2.073             -4.079       True
+   variety mean            -  Thai guava       2      5 1.835 1.817             -2.922       True
+ AUTO + variety A(W)+variety    Totapuri      26     62 2.347 1.863             -0.098      False
+AUTO no variety         A(W)    Totapuri      26     62 2.864 2.276             -0.632      False
+            PLS         A(W)    Totapuri      26     62 2.824 2.284             -0.587      False
+            PLS A(W)+variety    Totapuri      26     62 2.294 1.782             -0.048      False
+          Ridge         A(W)    Totapuri      26     62 2.729 2.201             -0.482      False
+          Ridge A(W)+variety    Totapuri      26     62 2.213 1.707              0.026      False
+   variety mean            -    Totapuri      26     62 2.371 1.898             -0.119      False
+ AUTO + variety A(W)+variety White guava      58    162 1.827 1.367              0.033      False
+AUTO no variety         A(W) White guava      58    162 1.987 1.523             -0.147      False
+            PLS         A(W) White guava      58    162 2.286 1.649             -0.513      False
+            PLS A(W)+variety White guava      58    162 1.841 1.411              0.018      False
+          Ridge         A(W) White guava      58    162 2.214 1.636             -0.423      False
+          Ridge A(W)+variety White guava      58    162 1.837 1.396              0.023      False
+   variety mean            - White guava      58    162 1.878 1.444             -0.021      False
+
+== AUTO picks (5 folds x 3)
+AUTO no variety, Both {'SVR rbf': 7, 'Gaussian process': 5, 'Lasso': 3}
+AUTO no variety, Guava {'SVR rbf': 9, 'Gaussian process': 3, 'PCR': 1, 'Random forest': 1, 'k nearest neighbours': 1}
+AUTO no variety, Mango {'PCR': 6, 'PLS': 4, 'Ridge': 2, 'Gaussian process': 1, 'Lasso': 1, 'SVR rbf': 1}
+AUTO + variety, Guava {'Extra trees': 8, 'PCR': 2, 'Random forest': 2, 'Gradient boosting': 1, 'k nearest neighbours': 1, 'Lasso': 1}
+AUTO + variety, Mango {'Extra trees': 4, 'SVR rbf': 3, 'PLS': 2, 'PCR': 2, 'Random forest': 2, 'Gradient boosting': 2}
+== AUTO picks (new day)
+AUTO no variety, Both {'Gaussian process': 6, 'SVR rbf': 3, 'Ridge': 2}
+AUTO no variety, Guava {'SVR rbf': 3, 'Gaussian process': 3}
+AUTO no variety, Mango {'PCR': 2, 'SVR rbf': 1, 'PLS': 1, 'Ridge': 1}
+AUTO + variety, Guava {'Extra trees': 2, 'PCR': 1, 'Lasso': 1, 'Random forest': 1, 'k nearest neighbours': 1}
+AUTO + variety, Mango {'Extra trees': 2, 'Lasso': 1, 'Ridge': 1, 'SVR rbf': 1}
+== PLS components picked: {('Guava', 'A(W)', 'n_components=2'): 4, ('Guava', 'A(W)', 'n_components=7'): 3, ('Guava', 'A(W)', 'n_components=4'): 3, ('Guava', 'A(W)', 'n_components=12'): 2, ('Guava', 'A(W)', 'n_components=8'): 1, ('Guava', 'A(W)', 'n_components=6'): 1, ('Guava', 'A(W)', 'n_components=3'): 1, ('Guava', 'A(W)+variety', 'n_components=4'): 7, ('Guava', 'A(W)+variety', 'n_components=3'): 6, ('Guava', 'A(W)+variety', 'n_components=2'): 1, ('Guava', 'A(W)+variety', 'n_components=5'): 1, ('Mango', 'A(W)', 'n_components=7'): 8, ('Mango', 'A(W)', 'n_components=5'): 3, ('Mango', 'A(W)', 'n_components=9'): 2, ('Mango', 'A(W)', 'n_components=6'): 2, ('Mango', 'A(W)+variety', 'n_components=3'): 6, ('Mango', 'A(W)+variety', 'n_components=5'): 5, ('Mango', 'A(W)+variety', 'n_components=10'): 1, ('Mango', 'A(W)+variety', 'n_components=6'): 1, ('Mango', 'A(W)+variety', 'n_components=7'): 1, ('Mango', 'A(W)+variety', 'n_components=4'): 1}
+== two-stage, fruit type correct per fold: 0.961
+
+figure saved: report/figures/final_diagnostics.png
