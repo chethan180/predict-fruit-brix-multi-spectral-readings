@@ -7,6 +7,9 @@ pip install -r requirements.txt
 python main.py            # week 1: data checks
 python train.py           # week 2: cleaning + all models
 python train_transfer.py  # week 2: device correction (PDS / DS)
+python evidence.py        # midterm: log raw vs A(W), spectra vs Brix inside a variety, the 2 sides of a fruit, SHAP
+python train_transfer_final.py  # midterm: PDS / DS with no variety input
+python train_final.py     # midterm: final model (one per fruit, no variety), all references, diagnostics figure
 ```
 
 | File | What it does |
@@ -22,7 +25,13 @@ python train_transfer.py  # week 2: device correction (PDS / DS)
 | `models/registry.py` | the 18 models and their settings |
 | `models/features.py`, `models/baselines.py` | model inputs, fruit-type and variety average |
 | `models/validation.py` | 5 folds grouped by physical fruit, AUTO pick, new-day test, scores |
+| `analysis/sessions.py` | log raw vs A(W): centring per white session, variety from the spectrum |
+| `analysis/distances.py` | `PairDistances`: distance between spectra vs Brix gap, shuffle tests; the 2 sides of one fruit |
+| `analysis/chance.py` | shuffles Brix between fruits (what chance looks like) |
+| `analysis/importance.py` | SHAP on the test folds, direction of each band, variety share |
+| `models/final.py` | final model: the 10 models, per fruit and single runs, two-stage, AUTO pick, tables with references |
 | `viz/plots.py` | figures |
-| `report/` | weekly reports (NeurIPS 2026 format) |
+| `viz/evidence.py` | midterm evidence figures |
+| `report/` | weekly and midterm reports (NeurIPS 2026 format) |
 
 `archive/` has the earlier full modelling code, results and notes.

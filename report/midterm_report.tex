@@ -1,0 +1,227 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{newunicodechar}
+\newunicodechar{−}{\textminus}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{Predicting Fruit Brix from Multispectral Readings:\\ Midterm Report}
+
+\author{%
+  Chethan Rao Boinipalli \\
+  Roll Number: DA26C004 \\
+  Code: \url{https://github.com/chethan180/predict-fruit-brix-multi-spectral-readings}
+}
+
+\begin{document}
+
+\maketitle
+
+This report has the first two weeks and the work done after that. I followed CRISP-DM. The final model does not use the fruit variety as an input. The model with the variety as an input is reported separately.
+
+\section{Business understanding}
+
+The task is to predict the sweetness of a fruit using an 18-band light sensor (410-940 nm) without cutting the fruit. The ground truth is °Brix (grams of sugar in 100 g of juice), measured with a refractometer: more sugar makes the juice bend light more, and the refractometer turns this bending into °Brix. This is what we need to model from the 18-band readings.
+
+\section{Data understanding}
+
+\textbf{Observation 1:} The data has 442 CSV files, and each file is measured on one side of a fruit, and we have 18 reference scans(9 white and 9 black). Each of these files contains 30 readings over 18 wavelengths and 1 Brix value. The reference scans are used to get the ideal total absorption in black and the ideal total reflectance in white. In the 442 CSV files, there are 6 varieties: Red guava (136 files), White guava (177 files), Thai guava (11 files), Indian guava (2 files), Neelam mango (54 files) and Totapuri mango (62 files), and Brix depends a lot on the variety (Figure~\ref{fig:brix}). Brix is the same in every row of the file. There are no missing values and no duplicate spectra (no two files have the same readings), and 441 of them have 30 readings, and 1 has only 10.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.45\linewidth]{figures/brix_by_variety.png}
+  \caption{Brix of every file; the black line is the variety average.}
+  \label{fig:brix}
+\end{figure}
+
+\textbf{Observation 2:} The guava fruit n scanned with the 1st device and the fruit n+100 scanned with the 2nd device have the same sample name, same date, and almost always the same Brix on each side. There are 59 such pairs, so a total of 213 (160 Guava) actually have only 154 (101 Guava) unique fruit IDs, but are measured with different device IDs. While training, both must be in train or both must be in test, or it can cause a data leak.
+
+\textbf{Observation 3:} Some scans are not fruit. In 8 files (6 of the Thai guava files and 2 of the red guava files), we get the same readings as we get from a white tile. So the sensor was not reading the fruit this might be an error and will be excluded from training. Also, 26 guava files from device 2 are about 30 times darker than all other files, and even darker than the dark scan. The sensor setting can be different in that session, and there is no white or dark scan with that setting, so their absorbance values are not correct. In 23 of these files, the 30 readings at each wavelength show only one or two values, because the signal is too small for the sensor to see any change. These 26 files are second copies of 13 guavas that were also scanned normally on device 1, so excluding them does not lose any fruit.
+
+\textbf{Observation 4:} I measured the spread (S.D.) of the 30 readings in each file; the standard deviation divided by the average for the first half of the files is <0.22\% and <1.7\% for 90\% of the files. But 61 files are above 1\%, and 9 files are above 5\%. In the worst-case file, the reading jumped 60 times after 14 readings. This might be a sensor issue.
+
+\textbf{Observation 5:} There is no white scan in the guava sessions (24-28 September), so all the guavas use the 9 September scan; the median gap is around 16.5 days, but for mango the gap is at most 3.6 hours which is on the same day. This might affect training because the sensor can drift in 16 days, so I am flagging it here. The Indian guava is scanned before the first reference so it has no reference at all, I am thinking to see how to process this by using a similar calibration based on the readings. Also, 375 of the 440 files that have a reference have $A^{(W)} = -\log_{10}(I/W) < 0$ at least at one wavelength, which means the fruit gave back more light than the white tile. This happens mostly in NIR (359 files at 900\,nm), which is the region where we expect the sugar signal. The dark-corrected absorbance $A^{(D,W)}$ can not be computed in 187 files, mostly at 410\,nm, because there the fruit reading is lower than the dark reading.
+
+\textbf{Observation 6:} The 2 sides of the same fruit differ in Brix by 0.55 on average for Red guava (least) up to 1.41 for Neelam (highest), and Neelam M0002 reads 18.4 on one side and 27.9 on the other, which looks like a recording mistake.
+
+\section{Data preparation}
+
+For each file I average the readings per channel, put the channels in wavelength order, and match the
+latest white and dark scan of the same device taken before the fruit (the reference type is from the file name). Then I compute $A^{(W)}$ and $A^{(D,W)}$ from the given formulas and keeping Null where they are not
+defined. I have added  quality flags for each file:
+45 files are flagged (2 without a white tile reference, 8 white tile, 26 low gain, 9 with unstable readings). The result is one row per file in
+\texttt{outputs/sample\_table.csv} in github.
+
+\subsection{Removing bad scans}
+
+I excluded the 8 white tile files and the 26 low gain files, since these are second copies and removing them does not effect the model or cause any loss.
+
+\subsection{Unstable readings and missing reference}
+
+For the 9 files which had unstable readings, I followed one of the two approaches: removing them completely and keeping only the stable part of the readings.
+
+For the second approach, I cut the file wherever the readings had a change of more than about 5\% and kept the longest stable part, given it had atleast 10 readings. This way I could keep 8 out of the 9 files. Only White guava 0006 was unstable and had to be removed. I tried both approaches and the results were almost the same, with a difference of less than 0.05 Brix. So I decided to keep the stable readings, as there is no major change in the results and we are able to retain more data.
+
+For the Indian guava which did not have a white/reference scan for device taken before it, I used the white scan from the same device which was taken 2 days later. After the cleaning, we were left with 407 files from 154 fruits, from which 291 are guava files and 116 are mango files.
+
+\subsection{Input: $A^{(W)}$ or raw intensity}
+
+The $A^{(W)} = \log_{10} W - \log_{10} I$, inside one white scan session the two carry the same information, and they only differ between sessions. Log raw was slightly better for mango, but this is because in mango from device we can know the variety (48 out of 54 Neelam files are on device 2 and 58 out of 62 Totapuri files are on device 1). With log raw, all 6 Neelam files from device 1 were classified as Totapuri, while with $A^{(W)}$ 4 of the 6 were right. So this gain is majorly on how the data was collected and not on the fruit. The overall cost of $A^{(W)}$ is small (two Ridge models: RMSE 2.27 against 2.22), so I use $A^{(W)}$.
+
+\section{Modelling}
+
+\subsection{Models and validation}
+
+The input to the models is $A^{(W)}$ with the 18 wavelengths, where I take the average of the readings in a file. The target is the Brix value measured for that particular side of the fruit. I trained separate models for guava and mango.
+
+I tried 10 models covering different approaches, like linear models (ridge and lasso), PCR, PLS, k nearest neighbours, SVR, Gaussian process and tree based models (random forest, extra trees and gradient boosting). I did not use neural networks because the number of fruits is small which makes it overfit on the data, with only around 100 guava and 50 mango fruits.
+
+For each model I tried two inputs, one with only the wavelegth of spectrum and another with the variety also included as an input.
+
+For validation, I used 5 folds by the physical fruit, so both sides and the two device copies of the same fruit always stay together. I did this 3 times. The hyperparameters of each model are selected in the training part, with an inner 5 fold split. I also test on a new collection day: I train on all the dates except one and test on that date.
+
+\subsection{Baselines and the reference model}
+
+The baselines dont use spectrum or the training average of the fruit type and the fruit type variety. I also used the overall average of both fruits, because the paverages for the fruit type and The pooled $R^2$ looks high mainly because mango (20.9 on average) and guava (11.1) vary by about 10 Brix, so I reported $R^2$ with the fruit and with the average fruit variety. PLS is the reference spectral model, with its number of components selected within each training part (2 to 12 for guava, and 7 for mango).
+
+\subsection{Device correction}
+
+When the same side of guava is scanned on device 1 and device 2, the readings vary by around 128 mAbs on average, and about 76 mAbs of this is a constant shift. I tried PDS and DS \cite{wang1991}, which learned how to conof which about 76 mAbs into a device 1 spectrum from the same side 86 guava fruits scanned on both devices, , without using Brix. The constant shift came down to around 0.3 mAbs, but the overall difference came down from 128 to 84 mAbs. With the variety as an input, DS helped mango on a new day (Ridge 2.77 to 2.55, better than the variety average of 2.66). Without the variety it did not help (two Ridge models went from 2.27 to 2.56 with PDS and 2.59 with DS), so for the final model I didn't use it.
+
+\subsection{Final model}
+
+The final model is two models, one for guava and one for mango, with $A^{(W)}$ as input and no variety. In each fold, the model is picked by the inner 5 fold split on the training fruits only (I am labelling this as AUTO). It is then trained again on the whole training part and predicts the test fruits once. Different folds can pick different models. For guava it mostly picked SVR (9 of 15 folds) and Gaussian process (3). For mango it mostly picked PCR (6) and PLS (4). The model with the variety as input is picked the same way and reported separately.
+
+\section{Evaluation}
+
+\subsection{Results}
+
+Table~\ref{tab:res} shows the main results. All of them are from the same folds.
+
+\begin{table}[ht]
+  \caption{Held-out results (5 folds by fruit $\times$ 3). RMSE and MAE in °Brix. Each $R^2$ is against a reference: $R^2 = 1 - (\mathrm{RMSE}/\mathrm{RMSE}_{\mathrm{ref}})^2$, with the reference RMSE in brackets in the header. The overall, fruit and variety averages are the training averages of both fruits together, of the fruit type and of the variety. New day = leave one date out. ``Single'' = one model for both fruits with no fruit or variety input; all other models are one model per fruit.}
+  \label{tab:res}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{l|ccccc|ccc|ccc|ccc}
+    \toprule
+    & \multicolumn{5}{c|}{\textbf{Both fruits}} & \multicolumn{3}{c|}{\textbf{New day, both fruits}} & \multicolumn{3}{c|}{\textbf{Guava}} & \multicolumn{3}{c}{\textbf{Mango}} \\
+    & & & \multicolumn{3}{c|}{$R^2$ vs} & & \multicolumn{2}{c|}{$R^2$ vs} & & \multicolumn{2}{c|}{$R^2$ vs} & & \multicolumn{2}{c}{$R^2$ vs} \\
+    Model & RMSE & MAE & overall & fruit & variety & RMSE & overall & fruit & RMSE & fruit & variety & RMSE & fruit & variety \\
+    & & & (5.54) & (3.36) & (2.00) & & (6.06) & (4.08) & & (2.27) & (1.70) & & (5.16) & (2.60) \\
+    \midrule
+    \multicolumn{15}{l}{\emph{Baselines (no spectrum)}} \\
+    Overall average & 5.54 & 4.16 & 0.00 & $-$1.72 & $-$6.68 & 6.06 & 0.00 & $-$1.20 & 3.60 & $-$1.51 & $-$3.49 & 8.67 & $-$1.83 & $-$10.09 \\
+    Fruit type average & 3.36 & 2.67 & 0.63 & 0.00 & $-$1.82 & 4.08 & 0.55 & 0.00 & 2.27 & 0.00 & $-$0.79 & 5.16 & 0.00 & $-$2.92 \\
+    Variety average & 2.00 & 1.51 & 0.87 & 0.65 & 0.00 & 2.06 & 0.88 & 0.74 & 1.70 & 0.44 & 0.00 & 2.60 & 0.75 & 0.00 \\
+    \midrule
+    \multicolumn{15}{l}{\emph{Spectrum only}} \\
+    PLS & 2.33 & 1.76 & 0.82 & 0.52 & $-$0.36 & 2.39 & 0.84 & 0.66 & 2.03 & 0.20 & $-$0.44 & 2.94 & 0.68 & $-$0.27 \\
+    Ridge & 2.28 & 1.75 & 0.83 & 0.54 & $-$0.31 & 2.37 & 0.85 & 0.66 & 1.99 & 0.23 & $-$0.37 & 2.89 & 0.69 & $-$0.23 \\
+    \textbf{AUTO (final model)} & \textbf{2.25} & \textbf{1.73} & \textbf{0.83} & \textbf{0.55} & \textbf{$-$0.27} & \textbf{2.37} & \textbf{0.85} & \textbf{0.66} & \textbf{1.87} & \textbf{0.32} & \textbf{$-$0.21} & \textbf{3.00} & \textbf{0.66} & \textbf{$-$0.33} \\
+    \midrule
+    \multicolumn{15}{l}{\emph{Spectrum + variety}} \\
+    PLS + variety & 1.99 & 1.50 & 0.87 & 0.65 & 0.01 & 2.08 & 0.88 & 0.74 & 1.66 & 0.46 & 0.04 & 2.62 & 0.74 & $-$0.02 \\
+    Extra trees + variety & 1.91 & 1.43 & 0.88 & 0.68 & 0.09 & 2.15 & 0.87 & 0.72 & 1.57 & 0.52 & 0.15 & 2.57 & 0.75 & 0.02 \\
+    AUTO + variety & 2.00 & 1.50 & 0.87 & 0.64 & $-$0.01 & 2.44 & 0.84 & 0.64 & 1.64 & 0.48 & 0.07 & 2.71 & 0.72 & $-$0.09 \\
+    \midrule
+    \multicolumn{15}{l}{\emph{Single model for both fruits, spectrum only}} \\
+    AUTO, single & 3.28 & 2.43 & 0.65 & 0.05 & $-$1.69 & 5.42 & 0.20 & $-$0.76 & 2.88 & $-$0.61 & $-$1.88 & 4.10 & 0.37 & $-$1.48 \\
+    Two-stage, single & 2.92 & 2.04 & 0.72 & 0.24 & $-$1.13 & 3.19 & 0.72 & 0.39 & 2.63 & $-$0.34 & $-$1.39 & 3.54 & 0.53 & $-$0.85 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textbf{Observation 1:} When I use only the spectrum as input, all the models were worse than variety average for both guava and mango. I also observed that for guava, the best model from each family gives almost same results, with RMSE ranging from 1.81 to 1.99. So just changing the model didn't not seem to improve. It looked like data is a major issue than the choice of model.
+
+For mango, the $R^2$ is around 0.68, which looked good, but when I observed, most of this seems to come from the spectrum being able to differenctiate between Neelam and Totapuri. It does not necessarily mean that the model is predicting the sweetness well within each variety.
+
+The final model has RMSE 2.25 and $R^2$ 0.83 against the overall average, and 0.55 against the fruit average, so the spectrum removes about half of the error left after knowing the fruit. It also holds on a new collection day (2.37). But against the variety average its $R^2$ is $-0.27$, so it is still worse than knowing the variety.
+
+\textbf{Observation 2:} Using the variety as an input improved the results slightly. Compared to the variety average, the RMSE comes down from 1.70 to around 1.57 for guava and from 2.60 to 2.54 for mango. The improvement is there, but is not very large. These are the best single models. When the model is picked inside the training part (AUTO + variety), the RMSE is 2.00, which is the same as the variety average.
+
+I also plotted the actual and predicted Brix values for the final model, as shown in Figure~\ref{fig:diag}. One thing that is that the predictions are almost same within a variety. The model tends to predict lower Brix fruits a little higher and higher Brix fruits a little lower, so it is mostly predicting something close to the average of that variety. The RPD (spread of Brix within a variety divided by RMSE) is only around 1.0 to 1.1. This means that even after adding the variety, the model is still not able to differentiate sweeter fruits from less sweet fruits of the same variety.
+
+\subsection{Per variety}
+
+Table~\ref{tab:var} shows the predictions for each variety. In every variety, $R^2$ is at or below 0 for all models. Without the variety, the models are worse than the variety average inside each variety. With the variety, they are almost the same as the variety average. Thai guava (2 fruits) and Indian guava (1 fruit) are too small, so the results are not predictable.
+
+\begin{table}[ht]
+  \caption{RMSE per variety, with $R^2$ inside the variety in brackets. Number of fruits in brackets after the name. * = uncertain (too few fruits).}
+  \label{tab:var}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Model & Red guava (40) & White guava (58) & Neelam (27) & Totapuri (26) & Thai* (2) & Indian* (1) \\
+    \midrule
+    Variety average & 1.29 (-0.08) & 1.88 (-0.02) & 2.85 (-0.05) & 2.37 (-0.12) & 1.84 & 4.92 \\
+    PLS & 1.62 (-0.71) & 2.29 (-0.51) & 3.06 (-0.21) & 2.82 (-0.59) & 1.65 & 3.33 \\
+    AUTO (final) & 1.63 (-0.73) & 1.99 (-0.15) & 3.16 (-0.30) & 2.86 (-0.63) & 1.77 & 4.28 \\
+    AUTO + variety & 1.29 (-0.09) & 1.83 (0.03) & 3.08 (-0.24) & 2.35 (-0.10) & 1.67 & 3.18 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Does the spectrum follow Brix inside a variety?}
+
+\textbf{Observation 3:} For this I compared every pair of files of the same variety and device. If the spectrum knew the Brix, two fruits with a big Brix gap should have more change in spectra than two fruits with small gap. This is not what was observed (Figure~\ref{fig:gap}). The correlation between the spectral difference and the Brix difference was 0.00 to 0.11, and for Red guava on device 1 it is not significant (permutation $p = 0.43$). In Red guava on device 1, 31\% of the pairs of different fruits with a Brix gap of 3 or more are closer than the two sides of one fruit.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/distance_vs_brix_gap.png}
+  \caption{Spectral difference between two files (RMS of $A^{(W)}$, in mAbs) against their Brix difference, for the same variety and device. Grey: the two sides of one fruit.}
+  \label{fig:gap}
+\end{figure}
+
+\subsection{Measurement repeatability}
+
+\textbf{Observation 4:} The 30 readings inside one file are very stable (median spread 0.22\%). But the two sides of one fruit are 106 to 116 mAbs apart, this is much more than two seperate fruits. Sides with the same Brix not many but are still 113 mAbs apart, against 131 mAbs for sides that differ by 2 Brix or more. The same side on the two devices is still 84 mAbs apart after DS. I think this is the main reason the spectrum cannot model Brix inside a fruit type variety.
+
+\subsection{Other checks}
+
+\textbf{Observation 5:} With SHAP on the extra trees + variety model, the variety has 67\% in guava and 76\% in mango, So with this we can say most of the predictions are coming out of only variety and wavelengths are mostly insignificant. I also tried using only one side of each fruit, removing outliers, dropping the side that fits its Brix worse, only the NIR bands and sums of bands. None of them improved the score on the 18 bands with all the files. When the variety is not given, I used SHAP on extra trees without the variety (one model per fruit). For guava, the top wavelengths are 705, 760 and 730 nm, where a higher absorbance gives a higher prediction. But 705 nm is also the band that vary the most between Red and White guava (1.45 SD), and inside each variety its correlation with Brix is only 0.09 to 0.29. For mango, the top wavelengths are 900 nm (a lower absorbance gives a higher prediction), 510 and 460 nm. 510 and 460 nm vary by about 1.3 SD between Neelam and Totapuri and have almost no correlation with Brix inside a variety (−0.11 to 0.09). Only 900 nm has a small correlation with Brix inside both mango varieties (−0.23 and −0.19). So even without the variety as input, the model mostly uses the wavelengths to find the variety: the variety alone explains 40\% of the spread of the predictions in guava and 58\% in mango.
+
+\subsection{Failure modes}
+
+\textbf{Observation 7:} Figure~\ref{fig:diag} shows the residuals of the final model. The slope predicted on measured Brix is 0.41 for guava and 0.70 for mango (d). Without the variety, the mango model mixes the two varieties: Neelam is predicted 1.3 lower and Totapuri 0.8 higher on median (b), and the 1st August device 1 session, which has both varieties and the Indian guava, is 2.2 lower (c). For mango, the variety, the device and the collection day go together, so the mango numbers partly show how the data was collected.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/final_diagnostics.png}
+  \caption{Final model (AUTO, no variety), held-out predictions averaged over the 3 repeats. (a) predicted vs measured, (b) residual by variety, (c) residual by white reference date and device, (d) residual vs measured Brix.}
+  \label{fig:diag}
+\end{figure}
+
+\textbf{Observation 8:} One model for both fruits with no fruit or fruit type variety input goes till $R^2$ 0.65, about the same as just knowing what the fruit(0.63) is. With a classifier that first picks guava or mango from the spectrum it reaches 0.72, but each of the 4\% wrong fruits costs about 10 Brix. So I kept one model per fruit as my final model.
+
+\section{Deployment and next steps}
+
+From these experiments, we can say the spectrum is able to identify the variety of a fruit when variety is not given, but within the same variety the 18 wavelength readings did not seem to have enough data or pattern to predict the sweetness properly. This is inferred after trying different models and adding the variety as an input as well, the improvement on the variety average is very small.
+
+Right now the final model predicts roughly the variety level of Brix (RMSE 2.25 on 5 fold and 2.37 on a new day), but it cannot rank fruits of the same variety by sweetness accurately. To get there, I think more data is required and would like to know the way the data is collected and if the data collection follows specific standard procedure and will get to know more when we test it 
+on more data.
+
+\begin{thebibliography}{9}
+
+\small
+
+\bibitem{wang1991} Y.~Wang, D.~J.~Veltkamp and R.~K.~Kowalski. Multivariate instrument standardization. \emph{Analytical Chemistry}, 63(23):2750--2756, 1991.
+
+\bibitem{walsh2020} K.~B.~Walsh, J.~Blasco, M.~Zude-Sasse and X.~Sun. Visible-NIR `point' spectroscopy in postharvest fruit and vegetable assessment: the science behind three decades of commercial use. \emph{Postharvest Biology and Technology}, 168:111246, 2020.
+
+\end{thebibliography}
+
+\end{document}
